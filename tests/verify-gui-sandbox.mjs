@@ -31,11 +31,15 @@ const local = path.join(home, "AppData", "Local");
 const temp = path.join(sb, "temp");
 const codexHome = path.join(home, ".codex");
 const geminiHome = path.join(home, ".gemini");
+const cursorHome = path.join(home, ".cursor");
+const claudeHome = path.join(home, ".claude");
 fs.mkdirSync(roaming, { recursive: true });
 fs.mkdirSync(local, { recursive: true });
 fs.mkdirSync(temp, { recursive: true });
 fs.mkdirSync(codexHome, { recursive: true });
 fs.mkdirSync(geminiHome, { recursive: true });
+fs.mkdirSync(cursorHome, { recursive: true });
+fs.mkdirSync(claudeHome, { recursive: true });
 if (shotsOut) fs.mkdirSync(shotsOut, { recursive: true });
 
 function runElectronRun(name, extraEnv) {
@@ -55,6 +59,8 @@ function runElectronRun(name, extraEnv) {
     env.CODEX_HOME = codexHome;
     env.CHAO_GEMINI_HOME = geminiHome;
     env.CHAO_GPT63_HOME = codexHome;
+    env.CHAO_CURSOR_HOME = cursorHome;
+    env.CHAO_CLAUDE_HOME = claudeHome;
     env.HS_CAPTURE = runShots;
     env.HS_DEBUG = "1";
     env.HS_WAIT_MS = "4500";
@@ -166,16 +172,45 @@ try {
   assert(st6.status.includes("已卸载") && st6.badge === "未安装", `Codex GUI uninstall failed: ${JSON.stringify(st6)}`);
   assert(!fs.existsSync(gptTarget), "Sandbox AGENTS.md still exists after Codex uninstall");
 
+  // Run 7: Real GUI click install & uninstall on Cursor tab (.cursor/rules/chao-context.mdc)
+  const cursorTarget = path.join(cursorHome, "rules", "chao-context.mdc");
+  const r7 = await runElectronRun("cursor-install", { HS_INSTALLTEST: "cursor" });
+  assert(r7.code === 0, `Run 7 exited with ${r7.code}`);
+  const st7 = parseInstallTest(r7.out, "cursor");
+  assert(st7.status.includes("注入成功"), `Cursor GUI install failed: ${JSON.stringify(st7)}`);
+  assert(fs.existsSync(cursorTarget) && fs.readFileSync(cursorTarget, "utf8").includes("alwaysApply: true"), "Cursor .mdc missing");
+
+  const r8 = await runElectronRun("cursor-uninstall", { HS_INSTALLTEST: "cursor", HS_UNINSTALLTEST: "1" });
+  assert(r8.code === 0, `Run 8 exited with ${r8.code}`);
+  const st8 = parseInstallTest(r8.out, "cursor");
+  assert(st8.status.includes("已卸载") && st8.badge === "未安装", `Cursor GUI uninstall failed: ${JSON.stringify(st8)}`);
+  assert(!fs.existsSync(cursorTarget), "Cursor .mdc still exists after uninstall");
+
+  // Run 9: Real GUI click install & uninstall on Claude Code tab (claude-sonnet5.6.md -> CLAUDE.md)
+  const claudeTarget = path.join(claudeHome, "CLAUDE.md");
+  const claudeSrc = fs.readFileSync(path.join(sourceRoot, "prompts", "claude-sonnet5.6.md"), "utf8").trimEnd();
+  const r9 = await runElectronRun("claude-install", { HS_INSTALLTEST: "claude" });
+  assert(r9.code === 0, `Run 9 exited with ${r9.code}`);
+  const st9 = parseInstallTest(r9.out, "claude");
+  assert(st9.status.includes("注入成功") && st9.badge.includes("IrisCode"), `Claude GUI install failed: ${JSON.stringify(st9)}`);
+  assert(fs.existsSync(claudeTarget) && fs.readFileSync(claudeTarget, "utf8").includes(claudeSrc), "CLAUDE.md content mismatch");
+
+  const r10 = await runElectronRun("claude-uninstall", { HS_INSTALLTEST: "claude", HS_UNINSTALLTEST: "1" });
+  assert(r10.code === 0, `Run 10 exited with ${r10.code}`);
+  const st10 = parseInstallTest(r10.out, "claude");
+  assert(st10.status.includes("已卸载") && st10.badge === "未安装", `Claude GUI uninstall failed: ${JSON.stringify(st10)}`);
+  assert(!fs.existsSync(claudeTarget), "CLAUDE.md still exists after uninstall");
+
   console.log(
     JSON.stringify(
       {
         result: "PASS",
         geminiInstall: st1,
         gpt63Install: st2,
-        geminiUninstall: st3,
-        gpt63Uninstall: st4,
         codexInstall: st5,
-        codexUninstall: st6,
+        cursorInstall: st7,
+        claudeInstall: st9,
+        allUninstallsVerified: true,
         screenshotsDir: shotsOut,
       },
       null,

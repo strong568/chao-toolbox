@@ -1,6 +1,6 @@
 {
   "name": "chao",
-  "version": "4.5.1",
+  "version": "4.6.0",
   "description": "chao · 桌面上下文注入管理工具（支持 Gemini CLI 与 GPT-6.3）",
   "main": "electron/main.cjs",
   "scripts": {

@@ -211,6 +211,51 @@ foreach ($s in $suites) {
   $assertions["$id.DuplicateMarkerRejected"] = $true
 }
 
+# Also verify unified install-context.ps1 across Claude, Cursor (.mdc), ZCode, DeepSeek Harness, WorkBuddy Global & CN
+$ctxInstaller = Join-Path $repo 'install-context.ps1'
+$claudePrompt = Join-Path $repo 'prompts\claude-sonnet5.6.md'
+$astraPrompt = Join-Path $repo 'prompts\gpt-6-3-astra.md'
+$ctxTargets = @(
+  @{ Target = 'claude';       EnvVar = 'CHAO_CLAUDE_HOME';       Dir = '.claude';       Rel = 'CLAUDE.md';             Prompt = $claudePrompt; Label = 'Claude Sonnet 5.6 (IrisCode)'; Start = '<!-- chao-claude-context:start -->' },
+  @{ Target = 'cursor';       EnvVar = 'CHAO_CURSOR_HOME';       Dir = '.cursor';       Rel = 'rules\chao-context.mdc';Prompt = $astraPrompt;  Label = 'GPT-6.3 Astra';                Start = '<!-- chao-cursor-context:start -->' },
+  @{ Target = 'zcode';        EnvVar = 'CHAO_ZCODE_HOME';        Dir = '.zcode';        Rel = 'AGENTS.md';             Prompt = $astraPrompt;  Label = 'GPT-6.3 Astra';                Start = '<!-- chao-zcode-context:start -->' },
+  @{ Target = 'dsh';          EnvVar = 'CHAO_DSH_HOME';          Dir = '.dsh';          Rel = 'AGENTS.md';             Prompt = $astraPrompt;  Label = 'GPT-6.3 Astra';                Start = '<!-- chao-dsh-context:start -->' },
+  @{ Target = 'workbuddy';    EnvVar = 'CHAO_WORKBUDDY_HOME';    Dir = '.workbuddy-ai'; Rel = 'MEMORY.md';             Prompt = $astraPrompt;  Label = 'GPT-6.3 Astra';                Start = '<!-- chao-workbuddy-context:start -->' },
+  @{ Target = 'workbuddy-cn'; EnvVar = 'CHAO_WORKBUDDY_CN_HOME'; Dir = '.workbuddy';    Rel = 'MEMORY.md';             Prompt = $astraPrompt;  Label = 'GPT-6.3 Astra';                Start = '<!-- chao-workbuddy-cn-context:start -->' }
+)
+
+foreach ($ct in $ctxTargets) {
+  $tRoot = Join-Path (Join-Path $OutputDirectory ('ctx-' + $ct.Target)) $ct.Dir
+  $tFile = Join-Path $tRoot $ct.Rel
+
+  $psiIn = New-Object System.Diagnostics.ProcessStartInfo
+  $psiIn.FileName = $powershellExe
+  $psiIn.Arguments = ('-NoProfile -ExecutionPolicy Bypass -File ' + (Quote-Arg $ctxInstaller) + ' -Target ' + $ct.Target + ' -SourcePrompt ' + (Quote-Arg $ct.Prompt) + ' -PromptLabel ' + (Quote-Arg $ct.Label))
+  $psiIn.UseShellExecute = $false; $psiIn.RedirectStandardOutput = $true; $psiIn.RedirectStandardError = $true
+  $psiIn.StandardOutputEncoding = [Text.Encoding]::UTF8; $psiIn.StandardErrorEncoding = [Text.Encoding]::UTF8; $psiIn.CreateNoWindow = $true
+  $psiIn.EnvironmentVariables[$ct.EnvVar] = $tRoot
+  $pIn = [System.Diagnostics.Process]::Start($psiIn)
+  $oIn = $pIn.StandardOutput.ReadToEndAsync(); $eIn = $pIn.StandardError.ReadToEndAsync(); $pIn.WaitForExit()
+  Assert ($pIn.ExitCode -eq 0) "install-context $($ct.Target) install failed: $($eIn.Result) $($oIn.Result)"
+  Assert (Test-Path -LiteralPath $tFile -PathType Leaf) "install-context $($ct.Target) did not create $tFile"
+  $body = [IO.File]::ReadAllText($tFile, $utf8)
+  $srcBody = [IO.File]::ReadAllText($ct.Prompt, $utf8).TrimEnd([char]13, [char]10)
+  Assert ($body.Contains($ct.Start) -and $body.Contains($srcBody)) "install-context $($ct.Target) content mismatch"
+  if ($ct.Target -eq 'cursor') { Assert ($body.Contains('alwaysApply: true')) 'cursor .mdc missing alwaysApply frontmatter' }
+
+  $psiOut = New-Object System.Diagnostics.ProcessStartInfo
+  $psiOut.FileName = $powershellExe
+  $psiOut.Arguments = ('-NoProfile -ExecutionPolicy Bypass -File ' + (Quote-Arg $ctxInstaller) + ' -Target ' + $ct.Target + ' -Uninstall')
+  $psiOut.UseShellExecute = $false; $psiOut.RedirectStandardOutput = $true; $psiOut.RedirectStandardError = $true
+  $psiOut.StandardOutputEncoding = [Text.Encoding]::UTF8; $psiOut.StandardErrorEncoding = [Text.Encoding]::UTF8; $psiOut.CreateNoWindow = $true
+  $psiOut.EnvironmentVariables[$ct.EnvVar] = $tRoot
+  $pOut = [System.Diagnostics.Process]::Start($psiOut)
+  $oOut = $pOut.StandardOutput.ReadToEndAsync(); $eOut = $pOut.StandardError.ReadToEndAsync(); $pOut.WaitForExit()
+  Assert ($pOut.ExitCode -eq 0) "install-context $($ct.Target) uninstall failed: $($eOut.Result)"
+  Assert (-not (Test-Path -LiteralPath $tFile)) "install-context $($ct.Target) uninstall left target behind"
+  $assertions["ctx.$($ct.Target).InstallAndUninstall"] = $true
+}
+
 $summaryPath = Join-Path $OutputDirectory 'summary.json'
 @{
   Passed = $true

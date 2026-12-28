@@ -1,16 +1,16 @@
 <div align="center">
 
-# chao v4.5.1 · GPT-6.3 Astra / Gemini Neon XHigh
+# chao v4.6.0 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
 
-**双引擎安全注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
+**9 大客户端全量一键注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
 
-核心提供 **GPT-6.3 Astra** 与 **Gemini Neon XHigh** 双旗舰全局上下文一键管理工作台，支持随包内置模板与任意本地 UTF-8 `.md` 文件安全写入独立管理区块，保留原文件 UTF-8 BOM 并提供 SHA-256 防篡改备份与一键无损卸载。配套 [chaoapi.com](https://chaoapi.com/register) 满血中转站与永久免费 QQ 群 `1132887069`，桌面端统一集成 **Gemini CLI**、**GPT-6.3**、**Codex**、**Claude Code**、**Cursor**、**ZCode**、**WorkBuddy（国际/国内版）**、**DeepSeek Harness** 与 **豆包** 入口。
+核心提供 **GPT-6.3 Astra**、**Gemini Neon XHigh** 与 **Claude Sonnet 5.6（IrisCode）** 三旗舰全局上下文一键管理工作台，统一内置安全注入引擎 `install-context.ps1`，现已 **100% 实装** **Gemini CLI**、**GPT-6.3**、**Codex**、**Claude Code**、**Cursor（`.mdc`）**、**ZCode**、**WorkBuddy（国际/国内版）** 与 **DeepSeek Harness** 全部 9 个入口，均支持内置方案与任意本地 UTF-8 `.md` 文件安全注入、SHA-256 防篡改备份与一键无损卸载。配套 [chaoapi.com](https://chaoapi.com/register) 满血中转站与永久免费 QQ 群 `1132887069`。
 
 [**📖 新手保姆级教程 ↓**](#新手保姆级教程) · [**🔥 满血中转站 ↗**](https://chaoapi.com/register) · [**⬇️ 下载安装包 ↓**](#已发布安装包) · [**📋 安装入口路径表 ↓**](#安装入口列表) · [**💬 官方 QQ 群 ↓**](#官方社群与反馈)
 
 [核心旗舰方案](#模型焦点) · [功能与直达入口](#功能与直达入口) · [双主题界面预览](#双主题界面预览) · [安全备份与编码保护](#安全备份与编码保护) · [沙盒自动化验证](#沙盒自动化验证) · [源码与本地构建](#源码运行与本地构建)
 
-<sub>已发布版本：Windows x64 便携版 `v4.5.1` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/gpt-pojia/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/gpt-pojia/actions)</sub>
+<sub>已发布版本：Windows x64 便携版 `v4.6.0` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/gpt-pojia/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/gpt-pojia/actions)</sub>
 
 </div>
 
@@ -24,7 +24,7 @@
     <td><strong>内置 Gemini Neon XHigh。</strong>通过 <code>install-gemini-cli.ps1</code> 写入 <code>~/.gemini/GEMINI.md</code> 独立管理区块，同时内置 <code>gemini-cli.md</code> 通用中文开发上下文，支持任意本地 <code>.md</code> 导入、幂等切换与侧边栏实时状态检测。</td>
   </tr>
   <tr>
-    <td colspan="2"><strong>多客户端统一面板与安全底座：</strong>除 <strong>GPT-6.3</strong>、<strong>Codex</strong>、<strong>Gemini CLI</strong> 完整实装一键注入/卸载外，桌面端同时提供 <strong>Skills 开关管理</strong>、<strong>Codex 一键重启</strong>、<strong>浅/深色磨砂外观切换</strong>，并预留 <strong>Claude Code</strong>、<strong>Cursor</strong>、<strong>ZCode</strong>、<strong>WorkBuddy（国际/国内版）</strong>、<strong>DeepSeek Harness</strong>、<strong>豆包</strong> 管理入口。</td>
+    <td colspan="2"><strong>全量 9 入口真正可用（v4.6.0 升级）：</strong>新增内置 <strong>Claude Sonnet 5.6（IrisCode）</strong> 与统一注入器 <code>install-context.ps1</code>，<strong>Claude Code</strong>、<strong>Cursor（<code>.mdc</code>）</strong>、<strong>ZCode</strong>、<strong>WorkBuddy（国际/国内版）</strong>、<strong>DeepSeek Harness</strong> 现已全部实现真实一键注入、磁盘状态实时检测与无损卸载，零空按钮、零缺脚本报错。</td>
   </tr>
 </table>
 
@@ -131,9 +131,9 @@
   </tr>
   <tr>
     <td><strong>Windows 10 / 11 (x64)</strong></td>
-    <td><code>v4.5.1</code></td>
-    <td>chao 桌面便携版（免安装，内置 Gemini CLI &amp; GPT-6.3 注入器、模板与零残留卸载脚本）</td>
-    <td><a href="https://github.com/zzz178493/gpt-pojia/releases/download/v4.5.1/CHAO_PORTABLE_v4.5.1_win64.zip"><strong>下载 CHAO_PORTABLE_v4.5.1_win64.zip ↗</strong></a></td>
+    <td><code>v4.6.0</code></td>
+    <td>chao 桌面便携版（免安装，9 大入口全量可用，内置 Gemini Neon XHigh / GPT-6.3 Astra / Claude Sonnet 5.6 与零残留卸载脚本）</td>
+    <td><a href="https://github.com/zzz178493/gpt-pojia/releases/download/v4.6.0/CHAO_PORTABLE_v4.6.0_win64.zip"><strong>下载 CHAO_PORTABLE_v4.6.0_win64.zip ↗</strong></a></td>
   </tr>
   <tr>
     <td><strong>全部历史版本与校验值</strong></td>
@@ -247,45 +247,45 @@ node tests/verify-gui-sandbox.mjs <便携版目录>
   </tr>
   <tr>
     <td>04</td>
-    <td>Claude Code</td>
+    <td><strong>Claude Code</strong></td>
     <td><code>%USERPROFILE%\.claude</code></td>
     <td><code>CLAUDE.md</code></td>
-    <td>界面预留入口（依赖对应脚本）</td>
+    <td><strong>内置完整支持</strong>（Claude Sonnet 5.6 IrisCode / Astra / 自定义 <code>.md</code>）</td>
   </tr>
   <tr>
     <td>05</td>
-    <td>Cursor</td>
-    <td>Cursor 全局 User Rules</td>
-    <td>User Rules</td>
-    <td>界面预留入口（依赖对应脚本）</td>
+    <td><strong>Cursor</strong></td>
+    <td><code>%USERPROFILE%\.cursor\rules</code></td>
+    <td><code>chao-context.mdc</code></td>
+    <td><strong>内置完整支持</strong>（自动封装 <code>alwaysApply: true</code> + 自定义 <code>.md</code>）</td>
   </tr>
   <tr>
     <td>06</td>
-    <td>ZCode</td>
+    <td><strong>ZCode</strong></td>
     <td><code>%USERPROFILE%\.zcode</code></td>
     <td><code>AGENTS.md</code></td>
-    <td>界面预留入口（依赖对应脚本）</td>
+    <td><strong>内置完整支持</strong>（三旗舰方案 + 自定义 <code>.md</code>）</td>
   </tr>
   <tr>
     <td>07</td>
-    <td>WorkBuddy（国际 / 国内版）</td>
-    <td><code>.workbuddy-ai</code> / <code>.workbuddy</code></td>
-    <td>云记忆 + <code>MEMORY.md</code></td>
-    <td>界面预留入口（含守护逻辑）</td>
+    <td><strong>WorkBuddy 国际版</strong></td>
+    <td><code>%USERPROFILE%\.workbuddy-ai</code></td>
+    <td><code>MEMORY.md</code></td>
+    <td><strong>内置完整支持</strong>（三旗舰方案 + 自定义 <code>.md</code>）</td>
   </tr>
   <tr>
     <td>08</td>
-    <td>DeepSeek Harness</td>
-    <td><code>%USERPROFILE%\.dsh</code></td>
-    <td><code>AGENTS.md</code></td>
-    <td>界面预留入口（依赖对应脚本）</td>
+    <td><strong>WorkBuddy 国内版</strong></td>
+    <td><code>%USERPROFILE%\.workbuddy</code></td>
+    <td><code>MEMORY.md</code></td>
+    <td><strong>内置完整支持</strong>（独立目录隔离 + 自定义 <code>.md</code>）</td>
   </tr>
   <tr>
     <td>09</td>
-    <td>豆包（Doubao）</td>
-    <td>客户端云端全局记忆</td>
-    <td>全局记忆</td>
-    <td>界面预留入口（依赖对应脚本）</td>
+    <td><strong>DeepSeek Harness</strong></td>
+    <td><code>%USERPROFILE%\.dsh</code></td>
+    <td><code>AGENTS.md</code></td>
+    <td><strong>内置完整支持</strong>（三旗舰方案 + 自定义 <code>.md</code>）</td>
   </tr>
 </table>
 

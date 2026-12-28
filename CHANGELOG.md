@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.6.0] - 2026-12-28
+
+### Added
+- **全量 9 大目标实装统一安全注入引擎 (`install-context.ps1`)**：彻底补齐 **Cursor**（`~/.cursor/rules/chao-context.mdc`，自动写入 `alwaysApply: true` 规则头）、**Claude Code**（`~/.claude/CLAUDE.md`）、**ZCode**（`~/.zcode/AGENTS.md`）、**DeepSeek Harness**（`~/.dsh/AGENTS.md`）、**WorkBuddy 国际版**（`~/.workbuddy-ai/MEMORY.md`）与 **WorkBuddy 国内版**（`~/.workbuddy/MEMORY.md`）的真实安装与无损卸载能力。
+- **内置 Claude Sonnet 5.6（IrisCode）**：原字节纳入 `prompts/claude-sonnet5.6.md`，设为 **Claude Code** 页默认首选方案，并在 Cursor / ZCode / WorkBuddy / DeepSeek 等多模型入口同步可选。
+- 全部 9 个目标均支持「选择本地 .md」自定义导入与实时磁盘状态绿点检测；`portable-uninstall.ps1` 同步清理全部 9 个受管目标。
+
+### Fixed
+- 彻底消除点击 Cursor / Claude / ZCode / WorkBuddy / DeepSeek 时报「当前分发包未包含安装脚本」的错误，并移除无法本地文件注入的无效「豆包」空入口。
+- 修复切换标签页时上一个目标的报错状态与日志串到新页面的状态隔离 Bug。
+- 修复空 Skills 列表下误点保存报错、自动注入回退旧文件名 `chaov4.md` 与侧边栏底部微裁切问题。
+
 ## [4.5.1] - 2026-12-13
 
 ### Added

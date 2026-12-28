@@ -29,6 +29,7 @@ jobs:
         shell: powershell
         run: |
           $scripts = @(
+            'install-context.ps1',
             'install-gemini-cli.ps1',
             'install-gpt63.ps1',
             'scripts/portable-uninstall.ps1',

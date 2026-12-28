@@ -52,14 +52,9 @@ let childLabel = "";
    （项目目录名可能带中文或空格，不能写死）。
 */
 const INSTALL_SCRIPTS = [
+  "install-context.ps1",
   "install-gemini-cli.ps1",
   "install-gpt63.ps1",
-  "install.ps1",
-  "install-zcode.ps1",
-  "install-cursor.ps1",
-  "install-claude.ps1",
-  "install-workbuddy.ps1",
-  "install-dsh.ps1",
 ];
 
 function hasScripts(dir) {
@@ -116,10 +111,14 @@ function codexHome() {
   return cachedCodexHome;
 }
 
+function targetRoot(envVar, defaultSubdir) {
+  const envVal = envVar && process.env[envVar];
+  if (envVal && envVal.trim()) return path.resolve(envVal.trim());
+  return path.join(homeDir(), defaultSubdir);
+}
+
 function geminiHome() {
-  const envHome = process.env.CHAO_GEMINI_HOME;
-  if (envHome && envHome.trim()) return path.resolve(envHome.trim());
-  return path.join(homeDir(), ".gemini");
+  return targetRoot("CHAO_GEMINI_HOME", ".gemini");
 }
 
 function gpt63Home() {
@@ -127,6 +126,63 @@ function gpt63Home() {
   if (envHome && envHome.trim()) return path.resolve(envHome.trim());
   return codexHome();
 }
+
+const MANAGED_TARGETS = {
+  gemini: {
+    root: () => geminiHome(),
+    relFile: "GEMINI.md",
+    stateFile: "gemini-cli-state.json",
+    startMarker: "<!-- chao-gemini-context:start -->",
+  },
+  gpt63: {
+    root: () => gpt63Home(),
+    relFile: "AGENTS.md",
+    stateFile: "gpt63-state.json",
+    startMarker: "<!-- chao-gpt63-context:start -->",
+  },
+  codex: {
+    root: () => gpt63Home(),
+    relFile: "AGENTS.md",
+    stateFile: "gpt63-state.json",
+    startMarker: "<!-- chao-gpt63-context:start -->",
+  },
+  claude: {
+    root: () => targetRoot("CHAO_CLAUDE_HOME", ".claude"),
+    relFile: "CLAUDE.md",
+    stateFile: "claude-state.json",
+    startMarker: "<!-- chao-claude-context:start -->",
+  },
+  cursor: {
+    root: () => targetRoot("CHAO_CURSOR_HOME", ".cursor"),
+    relFile: path.join("rules", "chao-context.mdc"),
+    stateFile: "cursor-state.json",
+    startMarker: "<!-- chao-cursor-context:start -->",
+  },
+  zcode: {
+    root: () => targetRoot("CHAO_ZCODE_HOME", ".zcode"),
+    relFile: "AGENTS.md",
+    stateFile: "zcode-state.json",
+    startMarker: "<!-- chao-zcode-context:start -->",
+  },
+  dsh: {
+    root: () => targetRoot("CHAO_DSH_HOME", ".dsh"),
+    relFile: "AGENTS.md",
+    stateFile: "dsh-state.json",
+    startMarker: "<!-- chao-dsh-context:start -->",
+  },
+  workbuddy: {
+    root: () => targetRoot("CHAO_WORKBUDDY_HOME", ".workbuddy-ai"),
+    relFile: "MEMORY.md",
+    stateFile: "workbuddy-state.json",
+    startMarker: "<!-- chao-workbuddy-context:start -->",
+  },
+  "workbuddy-cn": {
+    root: () => targetRoot("CHAO_WORKBUDDY_CN_HOME", ".workbuddy"),
+    relFile: "MEMORY.md",
+    stateFile: "workbuddy-cn-state.json",
+    startMarker: "<!-- chao-workbuddy-cn-context:start -->",
+  },
+};
 
 function statePath() {
   return path.join(codexHome(), "fj_desktop_state.json");
@@ -148,15 +204,13 @@ function writeJson(file, data) {
 // ---------- 任务定义（与 Python 版一致） ----------
 
 const SCRIPTS = {
-  codex: "install.ps1",
-  zcode: "install-zcode.ps1",
-  cursor: "install-cursor.ps1",
-  claude: "install-claude.ps1",
-  workbuddy: "install-workbuddy.ps1",
-  // WorkBuddy 国内版：同一个脚本，靠 -ConfigDir 指到 ~/.workbuddy 区分
-  "workbuddy-cn": "install-workbuddy.ps1",
-  dsh: "install-dsh.ps1",
-  doubao: "install-doubao.ps1",
+  codex: "install-gpt63.ps1",
+  zcode: "install-context.ps1",
+  cursor: "install-context.ps1",
+  claude: "install-context.ps1",
+  workbuddy: "install-context.ps1",
+  "workbuddy-cn": "install-context.ps1",
+  dsh: "install-context.ps1",
   gemini: "install-gemini-cli.ps1",
   gpt63: "install-gpt63.ps1",
 };
@@ -236,6 +290,18 @@ const RESERVED_MARKERS = [
   "<!-- chao-gemini-context:end -->",
   "<!-- chao-gpt63-context:start -->",
   "<!-- chao-gpt63-context:end -->",
+  "<!-- chao-claude-context:start -->",
+  "<!-- chao-claude-context:end -->",
+  "<!-- chao-cursor-context:start -->",
+  "<!-- chao-cursor-context:end -->",
+  "<!-- chao-zcode-context:start -->",
+  "<!-- chao-zcode-context:end -->",
+  "<!-- chao-dsh-context:start -->",
+  "<!-- chao-dsh-context:end -->",
+  "<!-- chao-workbuddy-context:start -->",
+  "<!-- chao-workbuddy-context:end -->",
+  "<!-- chao-workbuddy-cn-context:start -->",
+  "<!-- chao-workbuddy-cn-context:end -->",
 ];
 
 function validateUtf8MarkdownFile(filePath) {
@@ -289,19 +355,21 @@ function resolveBuiltinPrompt(relName) {
   return null;
 }
 
-function resolveContextPrompt(targetId, promptFile) {
+const BUILTIN_PROMPTS = [
+  "gpt-6-3-astra.md",
+  "gemini-neon-xhigh.md",
+  "claude-sonnet5.6.md",
+  "gpt-6-3-default.md",
+  "gemini-cli.md",
+];
+
+function resolveContextPrompt(_targetId, promptFile) {
   if (typeof promptFile === "string" && promptFile.startsWith("custom:")) {
     const customPath = promptFile.slice("custom:".length).trim();
     const info = validateUtf8MarkdownFile(customPath);
     return { path: info.path, label: "自定义 · " + info.name };
   }
-  const allowed =
-    targetId === "gemini"
-      ? ["gemini-neon-xhigh.md", "gemini-cli.md"]
-      : targetId === "gpt63" || targetId === "codex"
-        ? ["gpt-6-3-astra.md", "gpt-6-3-default.md"]
-        : [];
-  if (!allowed.includes(promptFile)) {
+  if (!BUILTIN_PROMPTS.includes(promptFile)) {
     throw new Error("不支持的内置上下文方案：" + String(promptFile || "(空)"));
   }
   const full = resolveBuiltinPrompt(promptFile);
@@ -311,133 +379,35 @@ function resolveContextPrompt(targetId, promptFile) {
 
 function installArgs(targetId, promptFile) {
   const script = SCRIPTS[targetId];
-  if (!script) throw new Error("未知目标: " + targetId);
-
-  // Codex 页选择随包 GPT-6.3 方案或自定义 .md（或缺少旧上游 install.ps1 时选择 Astra），统一走安全可控的 install-gpt63.ps1
-  if (
-    targetId === "codex" &&
-    (promptFile === "gpt-6-3-astra.md" ||
-      promptFile === "gpt-6-3-default.md" ||
-      (typeof promptFile === "string" && promptFile.startsWith("custom:")) ||
-      (promptFile === "codex-astra-6" && !fs.existsSync(p(script))))
-  ) {
-    const gptFile = p(SCRIPTS.gpt63);
-    if (!fs.existsSync(gptFile)) {
-      throw new Error("当前分发包未包含安装脚本 " + SCRIPTS.gpt63 + "。");
-    }
-    const mapped = promptFile === "codex-astra-6" ? "gpt-6-3-astra.md" : promptFile;
-    const resolved = resolveContextPrompt("gpt63", mapped);
-    return ["-File", gptFile, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
-  }
+  if (!script || !MANAGED_TARGETS[targetId]) throw new Error("未知目标: " + targetId);
 
   const file = p(script);
   if (!fs.existsSync(file)) {
-    throw new Error("当前分发包未包含安装脚本 " + script + "（该旧目标依赖上游脚本，建议使用 Gemini CLI 或 GPT-6.3 注入）。");
+    throw new Error("找不到随包安装脚本：" + script);
   }
-  const prompt = p(promptFile);
-
-  switch (targetId) {
-    case "gemini": {
-      const resolved = resolveContextPrompt("gemini", promptFile);
-      return ["-File", file, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
-    }
-    case "gpt63": {
-      const resolved = resolveContextPrompt("gpt63", promptFile);
-      return ["-File", file, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
-    }
-    case "codex": {
-      // 所有 Codex 版本都额外写一份到 <CodexHome>\AGENTS.md（Codex 原生全局指令文件；
-      // config.toml 会被 Codex 自己重写，AGENTS.md 不会丢）
-      const inject = ["-InjectAgents", "-AgentsKnown", knownPromptPaths().join(";")];
-      // V5 双提示词：按用户选的那一份注入，且不装任何 skills
-      const astra = ASTRA_PROMPTS[promptFile];
-      if (astra) {
-        const src = astraPromptPath(astra);
-        if (!src) throw new Error("找不到 V5 提示词文件：" + astra.candidates[0].join("/"));
-        return ["-File", file, "-SourcePrompt", src, "-NoSkills", ...inject];
-      }
-      const args = ["-File", file, "-SourcePrompt", prompt];
-      if (promptFile === "chaov5.md") {
-        // 技能库改用 v4：v5 那套（codex-skills-v5 / codex-bundle-v5）整个来自外部包
-        // 「codex＋Astra6破 v2」，已从仓库移除，不再作为分发内容
-        args.push("-SkillsSource", "codex-skills-v4");
-      } else {
-        args.push("-SkillsSource", "codex-skills-v4");
-      }
-      return [...args, ...inject];
-    }
-    case "zcode": {
-      const args = [
-        "-File", file,
-        "-PatchSystemPrompt",
-        "-SourcePrompt", prompt,
-        "-MemorySourcePrompt", prompt,
-      ];
-      if (promptFile === "chaov4.md") args.push("-SkillsSource", "codex-skills-v4");
-      return args;
-    }
-    case "claude":
-      // -KnownPrompts：CLAUDE.md 正文若本来就是某份随包提示词（手工贴过/老版本注入的），
-      // 允许整份改写成带标记的块，而不是当成用户内容追加
-      return [
-        "-File", file,
-        "-SourcePrompt", prompt,
-        "-SkillsSource", "codex-skills-v4",
-        "-KnownPrompts", knownPromptPaths().join(";"),
-      ];
-    case "workbuddy":
-      return ["-File", file, "-SourcePrompt", prompt, "-SkillsSource", "codex-skills-v4"];
-    case "workbuddy-cn":
-      // 国内版数据目录固定是 ~/.workbuddy，必须显式指定 ——
-      // 脚本的自动探测优先国际版（.workbuddy-ai），不指定的话国内版永远装不上。
-      return [
-        "-File", file,
-        "-SourcePrompt", prompt,
-        "-SkillsSource", "codex-skills-v4",
-        "-ConfigDir", path.join(homeDir(), ".workbuddy"),
-      ];
-    // DeepSeek Harness：注入 ~/.dsh/AGENTS.md + 同步 ~/.dsh/skills
-    case "dsh":
-      return ["-File", file, "-SourcePrompt", prompt, "-SkillsSource", "codex-skills-v4"];
-    // 豆包：提示词写进云端全局记忆（AGENTS.md 式整份覆盖），不走本地文件、不需要技能库
-    case "doubao":
-      return ["-File", file, "-SourcePrompt", prompt];
-    case "cursor":
-      return ["-File", file, "-SourcePrompt", prompt];
-    default:
-      return ["-File", file, "-SourcePrompt", prompt];
+  const resolved = resolveContextPrompt(targetId, promptFile);
+  if (script === "install-context.ps1") {
+    return ["-File", file, "-Target", targetId, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
   }
+  return ["-File", file, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
 }
 
 function uninstallArgs(targetId) {
-  if (!SCRIPTS[targetId]) throw new Error("未知目标: " + targetId);
-  let file = p(SCRIPTS[targetId]);
-  if (targetId === "codex" && !fs.existsSync(file) && fs.existsSync(p(SCRIPTS.gpt63))) {
-    file = p(SCRIPTS.gpt63);
-  }
+  const script = SCRIPTS[targetId];
+  if (!script || !MANAGED_TARGETS[targetId]) throw new Error("未知目标: " + targetId);
+  const file = p(script);
   if (!fs.existsSync(file)) {
-    throw new Error("当前分发包未包含卸载脚本 " + SCRIPTS[targetId] + "。");
+    throw new Error("找不到随包卸载脚本：" + script);
   }
-  const args = ["-File", file, "-Uninstall"];
-  // 国内版必须显式指定数据目录，否则卸载会走自动探测跑到国际版上去
-  if (targetId === "workbuddy-cn") args.push("-ConfigDir", path.join(homeDir(), ".workbuddy"));
-  return args;
+  if (script === "install-context.ps1") {
+    return ["-File", file, "-Target", targetId, "-Uninstall"];
+  }
+  return ["-File", file, "-Uninstall"];
 }
 
-/**
-   提示词残留兜底清扫（scripts/clear-injected-prompts.ps1，由 extraResources 打进
-   resources/scripts/）。按 -Targets 限定到当前目标，避免卸载一个目标时把别的目标的
-   提示词也一起清掉。
-*/
-function clearPromptsArgs(targetId) {
-  // Gemini 与 GPT-6.3 的专用脚本会精确移除自己的标记块，并负责备份恢复。
-  if (targetId === "gemini" || targetId === "gpt63") return null;
-  const sweepPath = p("scripts", "clear-injected-prompts.ps1");
-  if (!fs.existsSync(sweepPath)) return null;
-  // 清理脚本的 workbuddy 分支按 Home 目录扫，已经同时覆盖 .workbuddy-ai 与 .workbuddy，
-  // 所以国内版映射到同一个 target，不需要单独的清理分支。
-  const t = targetId === "workbuddy-cn" ? "workbuddy" : targetId;
-  return ["-File", sweepPath, "-Apply", "-Targets", t];
+function clearPromptsArgs(_targetId) {
+  // 所有受管目标的专用脚本都会精确移除自身标记块并负责 SHA-256 备份还原，无需额外扫盘脚本。
+  return null;
 }
 
 // ---------- 运行 powershell ----------
@@ -556,6 +526,7 @@ function activePromptFile() {
 const PROMPT_LABEL = {
   "gemini-neon-xhigh.md": "Gemini Neon XHigh",
   "gemini-cli.md": "Gemini 通用上下文",
+  "claude-sonnet5.6.md": "Claude Sonnet 5.6 (IrisCode)",
   "gpt-6-3-astra.md": "GPT-6.3 Astra",
   "gpt-6-3-default.md": "GPT-6.3 默认模板",
   // V5 双提示词：版本标识与磁盘文件名都要能映射到同一个展示名
@@ -603,33 +574,16 @@ function readManagedContextStatus(rootDir, stateFileName, targetFileName, startM
 
 function installedSnapshot() {
   const st = loadState();
-  // Codex 以 config.toml / AGENTS.md 为准；Gemini 与 GPT-6.3 以磁盘管理状态为准
-  const codexFile = activePromptFile();
-  if (codexFile) st.installed.codex = PROMPT_LABEL[codexFile] || true;
-  else delete st.installed.codex;
-
-  const geminiStatus = readManagedContextStatus(
-    geminiHome(),
-    "gemini-cli-state.json",
-    "GEMINI.md",
-    "<!-- chao-gemini-context:start -->",
-  );
-  if (geminiStatus) st.installed.gemini = geminiStatus;
-  else delete st.installed.gemini;
-
-  const gpt63Status = readManagedContextStatus(
-    gpt63Home(),
-    "gpt63-state.json",
-    "AGENTS.md",
-    "<!-- chao-gpt63-context:start -->",
-  );
-  if (gpt63Status) {
-    st.installed.gpt63 = gpt63Status;
-    if (!codexFile) st.installed.codex = gpt63Status;
-  } else {
-    delete st.installed.gpt63;
+  const nextInstalled = {};
+  for (const [id, spec] of Object.entries(MANAGED_TARGETS)) {
+    const status = readManagedContextStatus(spec.root(), spec.stateFile, spec.relFile, spec.startMarker);
+    if (status) nextInstalled[id] = status;
   }
-
+  const codexFile = activePromptFile();
+  if (codexFile && !nextInstalled.codex) {
+    nextInstalled.codex = PROMPT_LABEL[codexFile] || true;
+  }
+  st.installed = nextInstalled;
   return st;
 }
 
@@ -1228,11 +1182,10 @@ async function captureAll(dir) {
     ["tutorial", clickByLabel("使用教程")],
     ["profile", 'document.querySelector(".app-nav-foot .settings-nav-item")?.click()'],
   ];
-  // 截图前确保窗口真正可见并聚焦，否则 Chromium 会冻结 CSS 动画时间线
+  // 截图前确保窗口可见并屏蔽测试期间的桌面鼠标误触
   try {
-    win.show();
-    win.focus();
-    win.moveTop();
+    win.setIgnoreMouseEvents(true);
+    win.showInactive();
   } catch {
     /* ignore */
   }
@@ -1302,7 +1255,8 @@ async function captureAll(dir) {
       zcode: "ZCode",
       cursor: "Cursor",
       claude: "Claude",
-      workbuddy: "WorkBuddy",
+      workbuddy: "WorkBuddy 国际版",
+      "workbuddy-cn": "WorkBuddy 国内版",
       dsh: "DeepSeek",
     };
     if (labelMap[target]) {

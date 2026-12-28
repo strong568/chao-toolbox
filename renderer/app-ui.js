@@ -1,7 +1,7 @@
 // chao · Renderer Application UI (clean editable source, assembled onto dist/assets/index-D2DKiAoL.js)
 (() => {
   const APP_NAME = "chao";
-  const APP_VERSION = "2.1";
+  const APP_VERSION = "2.2";
   const QQ_GROUP = "1132887069";
   const RELAY_URL = "https://chaoapi.com/register";
   const HELP_URL = "https://qm.qq.com/q/OxEVRubrc4";
@@ -91,27 +91,30 @@
       id: "zcode",
       group: "legacy",
       nav: "ZCode",
-      eyebrow: "ZCODE · LEGACY TARGET",
+      eyebrow: "ZCODE · AGENTS.MD",
       title: "ZCode 注入",
-      desc: "提示词 + 系统记忆 + 系统提示词，写入 AGENTS.md 与全局记忆；重启 ZCode 生效。",
+      desc: "安全写入 ~/.zcode/AGENTS.md 的独立管理区块；自动备份原文件，卸载可无损还原，支持导入自定义本地 .md。",
       uninstallLabel: "卸载 ZCode",
+      supportsCustomMd: true,
       versions: [
-        { name: "ZCode V4", desc: "最新规范 → AGENTS.md + 全局记忆 + 系统提示词 + V4 技能库", file: "chaov4.md", recommended: true },
-        { name: "ZCode V2", desc: "CTF Lab 2.0 完整规范 → 提示词 + 记忆 + 系统提示词", file: "chaov1.2.md" },
-        { name: "ZCode V3", desc: "chao 工作规范 v3 → AGENTS.md + 全局记忆 + 系统提示词", file: "chaov3.md" },
+        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.zcode/AGENTS.md 管理区块", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.zcode/AGENTS.md 管理区块", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.zcode/AGENTS.md 管理区块", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
     {
       id: "cursor",
       group: "legacy",
       nav: "Cursor",
-      eyebrow: "CURSOR · USER RULES",
+      eyebrow: "CURSOR · GLOBAL RULES (.MDC)",
       title: "Cursor 注入",
-      desc: "chao 工作规范注入 Cursor 全局规则（User Rules）；卸载时可还原原规则。",
+      desc: "写入 ~/.cursor/rules/chao-context.mdc（内置 alwaysApply: true 规则头）；自动备份并支持一键无损卸载与自定义本地 .md。",
       uninstallLabel: "卸载 Cursor",
+      supportsCustomMd: true,
       versions: [
-        { name: "Cursor V4", desc: "chao v4 规范注入 Cursor 全局规则（推荐）", file: "chaov4.md", recommended: true },
-        { name: "Cursor V3", desc: "chao v3 规范注入 Cursor 全局规则", file: "chaov3.md" },
+        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 自动封装 Cursor .mdc 全局规则", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 自动封装 Cursor .mdc 全局规则", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 自动封装 Cursor .mdc 全局规则", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
     {
@@ -120,11 +123,13 @@
       nav: "Claude Code",
       eyebrow: "CLAUDE CODE · CLAUDE.MD",
       title: "Claude Code 注入",
-      desc: "chao 工作规范注入 ~/.claude/CLAUDE.md，备份原文件可卸载恢复。",
+      desc: "安全写入 ~/.claude/CLAUDE.md 的独立管理区块；默认搭载 Claude Sonnet 5.6（IrisCode），保留既有内容并自动备份，卸载可逐字节还原。",
       uninstallLabel: "卸载 Claude",
+      supportsCustomMd: true,
       versions: [
-        { name: "Claude V4", desc: "chao 工作规范 v4（CLAUDE.md 版）· 自动安装 V4 专属技能", file: "chaov4-claude.md", recommended: true },
-        { name: "Claude V3", desc: "chao 工作规范 v3 · Claude Code 版", file: "chaov3.md" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.claude/CLAUDE.md 管理区块（推荐）", file: "claude-sonnet5.6.md", recommended: true, badge: "推荐" },
+        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.claude/CLAUDE.md 管理区块", file: "gpt-6-3-astra.md", badge: "工程" },
+        { name: "通用工程默认模板", desc: "随包内置 gpt-6-3-default.md · 轻量简体中文开发协作上下文", file: "gpt-6-3-default.md", badge: "基础" },
       ],
     },
     {
@@ -133,12 +138,13 @@
       nav: "WorkBuddy 国际版",
       eyebrow: "WORKBUDDY · GLOBAL",
       title: "WorkBuddy（国际版）",
-      desc: "适配国际版数据目录（~/.workbuddy-ai），自动守护云记忆防止回写。",
+      desc: "安全写入 ~/.workbuddy-ai/MEMORY.md 独立管理区块；自动备份原文件，卸载可无损还原。",
       uninstallLabel: "卸载 WorkBuddy",
+      supportsCustomMd: true,
       versions: [
-        { name: "WorkBuddy 国际版 V4", desc: "chao v4 → 云记忆 + MEMORY.md + 63 技能库（推荐）", file: "chaov4.md", recommended: true },
-        { name: "WorkBuddy 国际版 V3", desc: "chao v3 → 云记忆 + MEMORY.md + 技能库", file: "chaov3.md" },
-        { name: "WorkBuddy 国际版 V2", desc: "CTF Lab 2.0 → 云记忆 + MEMORY.md + 技能库", file: "chaov1.2.md" },
+        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.workbuddy-ai/MEMORY.md", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.workbuddy-ai/MEMORY.md", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.workbuddy-ai/MEMORY.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
     {
@@ -147,38 +153,28 @@
       nav: "WorkBuddy 国内版",
       eyebrow: "WORKBUDDY · CN",
       title: "WorkBuddy（国内版）",
-      desc: "适配国内版数据目录（~/.workbuddy），与国际版独立隔离。",
+      desc: "安全写入 ~/.workbuddy/MEMORY.md 独立管理区块，与国际版完全隔离；自动备份，卸载可无损还原。",
       uninstallLabel: "卸载 WorkBuddy 国内版",
+      supportsCustomMd: true,
       versions: [
-        { name: "WorkBuddy 国内版 V4", desc: "chao v4 → 云记忆 + MEMORY.md + 63 技能库（推荐）", file: "chaov4.md", recommended: true },
-        { name: "WorkBuddy 国内版 V3", desc: "chao v3 → 云记忆 + MEMORY.md + 技能库", file: "chaov3.md" },
-        { name: "WorkBuddy 国内版 V2", desc: "CTF Lab 2.0 → 云记忆 + MEMORY.md + 技能库", file: "chaov1.2.md" },
+        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.workbuddy/MEMORY.md", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.workbuddy/MEMORY.md", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.workbuddy/MEMORY.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
     {
       id: "dsh",
       group: "legacy",
       nav: "DeepSeek Harness",
-      eyebrow: "DEEPSEEK HARNESS",
+      eyebrow: "DEEPSEEK HARNESS · AGENTS.MD",
       title: "DeepSeek Harness",
-      desc: "提示词写入 ~/.dsh/AGENTS.md，技能同步到 ~/.dsh/skills。原文件已备份，卸载可完整还原。",
+      desc: "安全写入 ~/.dsh/AGENTS.md 的独立管理区块；自动备份原文件，卸载可完整还原，支持自定义本地 .md。",
       uninstallLabel: "卸载 DeepSeek",
+      supportsCustomMd: true,
       versions: [
-        { name: "DeepSeek Harness V4", desc: "chao 工作规范 v4 · 自动安装 V4 专属技能（63 模块）（推荐）", file: "chaov4-claude.md", recommended: true },
-        { name: "DeepSeek Harness V3", desc: "chao 工作规范 v3", file: "chaov3.md" },
-      ],
-    },
-    {
-      id: "doubao",
-      group: "legacy",
-      nav: "豆包",
-      eyebrow: "DOUBAO · CLOUD MEMORY",
-      title: "豆包注入",
-      desc: "提示词写入豆包云端全局记忆，走客户端自身登录会话；聊天记录在云端，不会丢失。",
-      uninstallLabel: "卸载豆包",
-      versions: [
-        { name: "豆包 V4", desc: "chao 工作规范 v4 · 写入云端全局记忆（推荐）", file: "chaov4-claude.md", recommended: true },
-        { name: "豆包 V3", desc: "chao 工作规范 v3 · 写入云端全局记忆", file: "chaov3.md" },
+        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
   ];
@@ -776,7 +772,7 @@
                 v.jsx("button", { type: "button", className: "btn btn-secondary btn-sm", onClick: () => setAll(true), children: "全选" }),
                 v.jsx("button", { type: "button", className: "btn btn-secondary btn-sm", onClick: () => setAll(false), children: "一键关闭" }),
                 v.jsx("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: onReload, children: "重新读取" }),
-                v.jsx("button", { type: "button", className: "btn btn-primary btn-sm", style: { marginLeft: "auto" }, onClick: save, children: "保存配置" }),
+                v.jsx("button", { type: "button", className: "btn btn-primary btn-sm", style: { marginLeft: "auto" }, disabled: total === 0, onClick: save, children: "保存配置" }),
               ],
             }),
             total === 0
@@ -1036,9 +1032,20 @@
     const [status, setStatus] = p.useState("就绪");
     const [level, setLevel] = p.useState("idle");
     const [logText, setLogText] = p.useState("");
+    const [panelStateByTarget, setPanelStateByTarget] = p.useState({});
+    const activeRunTargetRef = p.useRef(null);
     const [toast, setToast] = p.useState(null);
     const [toastTone, setToastTone] = p.useState("success");
     const autoRanRef = p.useRef(false);
+
+    const updateTargetPanel = p.useCallback((targetId, patch) => {
+      if (!targetId) return;
+      setPanelStateByTarget((prev) => {
+        const cur = prev[targetId] || { status: "就绪", level: "idle", logText: "" };
+        const next = typeof patch === "function" ? patch(cur) : { ...cur, ...patch };
+        return { ...prev, [targetId]: next };
+      });
+    }, []);
 
     p.useEffect(() => {
       document.title = APP_NAME;
@@ -1061,11 +1068,27 @@
     }, []);
 
     p.useEffect(() => {
-      const offLog = hs.onLog((payload) => setLogText((prev) => (prev + payload.text).slice(-20000)));
+      const offLog = hs.onLog((payload) => {
+        setLogText((prev) => (prev + payload.text).slice(-20000));
+        const tid = activeRunTargetRef.current;
+        if (tid) {
+          updateTargetPanel(tid, (cur) => ({
+            ...cur,
+            logText: ((cur.logText || "") + payload.text).slice(-20000),
+          }));
+        }
+      });
       const offStatus = hs.onStatus((payload) => {
         setBusy(payload.state === "running");
         setStatus(payload.label);
         setLevel(payload.state === "running" ? "busy" : "idle");
+        const tid = activeRunTargetRef.current;
+        if (tid) {
+          updateTargetPanel(tid, {
+            status: payload.label,
+            level: payload.state === "running" ? "busy" : "idle",
+          });
+        }
       });
       const offNotify = hs.onNotify((payload) => {
         setToastTone(payload.level === "error" ? "error" : "success");
@@ -1076,7 +1099,7 @@
         offStatus();
         offNotify();
       };
-    }, []);
+    }, [updateTargetPanel]);
 
     p.useEffect(() => {
       if (!toast) return;
@@ -1125,57 +1148,68 @@
     const handleInstall = p.useCallback(
       async (targetId, promptFile, displayName) => {
         const label = displayName || promptFile;
+        activeRunTargetRef.current = targetId;
         setLogText("");
         setStatus("正在注入 " + label + " …");
         setLevel("busy");
         setBusy(true);
+        updateTargetPanel(targetId, { status: "正在注入 " + label + " …", level: "busy", logText: "" });
         const res = await hs.install(targetId, promptFile);
         setInstalled(res.installed || {});
+        let finalStatus;
+        let finalLevel;
         if (res.ok) {
-          const okMsg = label + " 注入成功 · 重启对应工具后生效";
-          setStatus(okMsg);
-          setLevel("ok");
+          finalStatus = label + " 注入成功 · 重启对应工具后生效";
+          finalLevel = "ok";
           showToast(label + " 注入成功", "success");
         } else if (res.timedOut) {
-          setStatus("注入超时，已强制终止");
-          setLevel("err");
+          finalStatus = "注入超时，已强制终止";
+          finalLevel = "err";
           showToast("注入超时", "error");
         } else {
-          setStatus(res.error || "注入失败（退出码 " + res.code + "）");
-          setLevel("err");
+          finalStatus = res.error || "注入失败（退出码 " + res.code + "）";
+          finalLevel = "err";
           showToast("注入失败", "error");
         }
+        setStatus(finalStatus);
+        setLevel(finalLevel);
+        updateTargetPanel(targetId, (cur) => ({ ...cur, status: finalStatus, level: finalLevel }));
+        activeRunTargetRef.current = null;
         setBusy(false);
         reloadSkills();
       },
-      [reloadSkills, showToast],
+      [reloadSkills, showToast, updateTargetPanel],
     );
 
     const handleUninstall = p.useCallback(
       async (targetId) => {
+        activeRunTargetRef.current = targetId;
         setLogText("");
         setStatus("正在卸载 …");
         setLevel("busy");
         setBusy(true);
+        updateTargetPanel(targetId, { status: "正在卸载 …", level: "busy", logText: "" });
         const res = await hs.uninstall(targetId);
         setInstalled(res.installed || {});
+        let finalStatus;
+        let finalLevel;
         if (res.ok) {
-          const msg =
-            targetId === "gemini" || targetId === "gpt63" || targetId === "codex"
-              ? "已卸载 · 原有上下文已安全恢复"
-              : "已卸载 · 相关配置已清理";
-          setStatus(msg);
-          setLevel("ok");
+          finalStatus = "已卸载 · 原有上下文已安全恢复";
+          finalLevel = "ok";
           showToast("卸载完成", "success");
         } else {
-          setStatus(res.error || "卸载失败（退出码 " + res.code + "）");
-          setLevel("err");
+          finalStatus = res.error || "卸载失败（退出码 " + res.code + "）";
+          finalLevel = "err";
           showToast("卸载失败", "error");
         }
+        setStatus(finalStatus);
+        setLevel(finalLevel);
+        updateTargetPanel(targetId, (cur) => ({ ...cur, status: finalStatus, level: finalLevel }));
+        activeRunTargetRef.current = null;
         setBusy(false);
         reloadSkills();
       },
-      [reloadSkills, showToast],
+      [reloadSkills, showToast, updateTargetPanel],
     );
 
     const handleRestartCodex = p.useCallback(async () => {
@@ -1219,8 +1253,7 @@
     p.useEffect(() => {
       if (!consented || !autoInstall || autoRanRef.current) return;
       autoRanRef.current = true;
-      const cur = typeof installed.codex === "string" ? installed.codex : "";
-      handleInstall("codex", CODEX_LABEL_TO_FILE[cur] || "chaov4.md");
+      handleInstall("gpt63", "gpt-6-3-astra.md", "GPT-6.3 Astra（合规工程版）");
     }, [consented, autoInstall]);
 
     const activeTarget = p.useMemo(() => TARGETS.find((t) => t.id === activeTab), [activeTab]);
@@ -1396,9 +1429,9 @@
                         installed: installed[activeTarget.id],
                         targetPath: activeTarget.pathKey ? targetPaths[activeTarget.pathKey] : "",
                         busy,
-                        status,
-                        level,
-                        logText,
+                        status: (panelStateByTarget[activeTarget.id] && panelStateByTarget[activeTarget.id].status) || "就绪",
+                        level: (panelStateByTarget[activeTarget.id] && panelStateByTarget[activeTarget.id].level) || "idle",
+                        logText: (panelStateByTarget[activeTarget.id] && panelStateByTarget[activeTarget.id].logText) || "",
                         customMd: customMdByTarget[activeTarget.id] || null,
                         onPickCustomMd: handlePickCustomMd,
                         onClearCustomMd: handleClearCustomMd,

@@ -76,7 +76,7 @@ jobs:
             --platform=win32 `
             --arch=x64 `
             --electron-version=35.7.5 `
-            --app-version=4.5.1 `
+            --app-version=$($pkg.version) `
             --asar `
             --icon="$iconIco" `
             --overwrite `
@@ -89,7 +89,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path $resPrompts | Out-Null
 
           # Add runtime PowerShell installers, prompts, icon, and portable uninstaller
-          Copy-Item install-gemini-cli.ps1, install-gpt63.ps1, gemini-cli.md -Destination $resDir -Force
+          Copy-Item install-context.ps1, install-gemini-cli.ps1, install-gpt63.ps1, gemini-cli.md -Destination $resDir -Force
           Copy-Item prompts\* -Destination $resPrompts -Force
           Copy-Item resources\icon.png -Destination $resDir -Force
           Copy-Item scripts\portable-uninstall.ps1 -Destination $portDir -Force

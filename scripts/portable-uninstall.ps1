@@ -83,13 +83,21 @@ Start-Sleep -Seconds 2
 # 脚本按内容判定，只删提示词；用户的 AGENTS.md / CLAUDE.md / config.toml /
 # 自己的备份一律不动（详见脚本头部注释）。失败不阻断后续清理。
 Write-Host '[2/6] 清除注入到 AI 工具里的提示词'
-foreach ($managedScript in @(
-  @{ Name = 'Gemini CLI'; Path = (Join-Path $AppDir 'resources\install-gemini-cli.ps1') },
-  @{ Name = 'GPT-6.3';    Path = (Join-Path $AppDir 'resources\install-gpt63.ps1') }
-)) {
-  if (Test-Path -LiteralPath $managedScript.Path) {
-    & powershell -NoProfile -ExecutionPolicy Bypass -File $managedScript.Path -Uninstall
-    Write-Host ("  {0} 卸载退出码: {1}（0=已完成）" -f $managedScript.Name, $LASTEXITCODE)
+$ctxScript = Join-Path $AppDir 'resources\install-context.ps1'
+if (Test-Path -LiteralPath $ctxScript) {
+  foreach ($tid in @('gemini', 'gpt63', 'claude', 'cursor', 'zcode', 'dsh', 'workbuddy', 'workbuddy-cn')) {
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $ctxScript -Target $tid -Uninstall
+    Write-Host ("  {0} 卸载退出码: {1}（0=已完成）" -f $tid, $LASTEXITCODE)
+  }
+} else {
+  foreach ($managedScript in @(
+    @{ Name = 'Gemini CLI'; Path = (Join-Path $AppDir 'resources\install-gemini-cli.ps1') },
+    @{ Name = 'GPT-6.3';    Path = (Join-Path $AppDir 'resources\install-gpt63.ps1') }
+  )) {
+    if (Test-Path -LiteralPath $managedScript.Path) {
+      & powershell -NoProfile -ExecutionPolicy Bypass -File $managedScript.Path -Uninstall
+      Write-Host ("  {0} 卸载退出码: {1}（0=已完成）" -f $managedScript.Name, $LASTEXITCODE)
+    }
   }
 }
 $clearScript = Join-Path $AppDir 'resources\scripts\clear-injected-prompts.ps1'

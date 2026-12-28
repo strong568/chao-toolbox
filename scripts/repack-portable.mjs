@@ -175,11 +175,13 @@ const resPromptsDir = path.join(resDir, "prompts");
 fs.mkdirSync(resPromptsDir, { recursive: true });
 
 const copyPairs = [
+  ["install-context.ps1", path.join(resDir, "install-context.ps1")],
   ["install-gemini-cli.ps1", path.join(resDir, "install-gemini-cli.ps1")],
   ["install-gpt63.ps1", path.join(resDir, "install-gpt63.ps1")],
   ["gemini-cli.md", path.join(resDir, "gemini-cli.md")],
   ["prompts/gemini-neon-xhigh.md", path.join(resPromptsDir, "gemini-neon-xhigh.md")],
   ["prompts/gemini-cli.md", path.join(resPromptsDir, "gemini-cli.md")],
+  ["prompts/claude-sonnet5.6.md", path.join(resPromptsDir, "claude-sonnet5.6.md")],
   ["prompts/gpt-6-3-astra.md", path.join(resPromptsDir, "gpt-6-3-astra.md")],
   ["prompts/gpt-6-3-default.md", path.join(resPromptsDir, "gpt-6-3-default.md")],
   ["scripts/portable-uninstall.ps1", path.join(portableRoot, "portable-uninstall.ps1")],
