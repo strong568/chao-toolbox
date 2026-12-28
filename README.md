@@ -1,5 +1,5 @@
 <div align="center">
-
+全新的deepseek 反重力  claude破甲都是支持兼容最新的agent 采用插件注入 代理  提示词一起破甲 借鉴无限n以及puarge的经验 只需要点一键按照即可接入插件 随时清除
 # chao v4.6.1 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
 
 **9 大客户端全量一键注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
