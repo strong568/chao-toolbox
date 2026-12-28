@@ -74,6 +74,14 @@
 
 <table>
   <tr>
+    <td width="50%" align="center"><a href="./docs/images/preview-antigravity.jpg"><img src="./docs/images/preview-antigravity.jpg" alt="Antigravity 反重力装甲界面" /></a></td>
+    <td width="50%" align="center"><a href="./docs/images/preview-dsh.jpg"><img src="./docs/images/preview-dsh.jpg" alt="DeepSeek Harness 破甲界面" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>最新 · Antigravity 反重力装甲（agarmor v3.6.0，一键安装 / 校验 / 本地代理 / HUD 看板）</sub></td>
+    <td align="center"><sub>最新 · DeepSeek Harness 破甲（dsh-purge v1.9.6，一键插件安装与提示词注入）</sub></td>
+  </tr>
+  <tr>
     <td width="50%" align="center"><a href="./docs/images/preview-gemini-light.png"><img src="./docs/images/preview-gemini-light.png" alt="Gemini CLI 浅色磨砂界面" /></a></td>
     <td width="50%" align="center"><a href="./docs/images/preview-gpt63-dark.png"><img src="./docs/images/preview-gpt63-dark.png" alt="GPT-6.3 深色磨砂界面" /></a></td>
   </tr>
@@ -88,14 +96,6 @@
   <tr>
     <td align="center"><sub>浅色主题 · 结构化新手使用教程卡片</sub></td>
     <td align="center"><sub>深色主题 · 个人中心、版本号与一键切换外观</sub></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><a href="./docs/images/preview-antigravity-light.png"><img src="./docs/images/preview-antigravity-light.png" alt="Antigravity 反重力装甲界面" /></a></td>
-    <td width="50%" align="center"><a href="./docs/images/preview-dsh-light.png"><img src="./docs/images/preview-dsh-light.png" alt="DeepSeek Harness 破甲界面" /></a></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Antigravity 反重力装甲（集成 agarmor v3.6.0，支持一键安装、状态校验与本地代理）</sub></td>
-    <td align="center"><sub>DeepSeek Harness 破甲（集成 dsh-purge v1.9.6，支持插件安装与 AGENTS.md 注入）</sub></td>
   </tr>
 </table>
 
