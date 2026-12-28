@@ -1,6 +1,6 @@
 <div align="center">
 
-# chao v4.6.0 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
+# chao v4.6.1 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
 
 **9 大客户端全量一键注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
 
@@ -10,7 +10,7 @@
 
 [核心旗舰方案](#模型焦点) · [功能与直达入口](#功能与直达入口) · [双主题界面预览](#双主题界面预览) · [安全备份与编码保护](#安全备份与编码保护) · [沙盒自动化验证](#沙盒自动化验证) · [源码与本地构建](#源码运行与本地构建)
 
-<sub>已发布版本：Windows x64 便携版 `v4.6.0` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/gpt-pojia/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/gpt-pojia/actions)</sub>
+<sub>已发布版本：Windows x64 便携版 `v4.6.1` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/gpt-pojia/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/gpt-pojia/actions)</sub>
 
 </div>
 
@@ -38,7 +38,7 @@
   </tr>
   <tr>
     <td><strong>⬇️ Windows 便携版桌面端</strong></td>
-    <td>解压即用的 <strong>chao v4.5.1</strong>（Electron x64），内置全部 PowerShell 注入器、模板与一键零残留卸载脚本，无需配置 Node/Python 环境。</td>
+    <td>解压即用的 <strong>chao v4.6.1</strong>（Electron x64），内置全部 PowerShell 注入器、模板与一键零残留卸载脚本，无需配置 Node/Python 环境。</td>
     <td><a href="https://github.com/zzz178493/gpt-pojia/releases/latest"><strong>前往 Releases 下载 ↗</strong></a></td>
   </tr>
   <tr>
@@ -102,7 +102,7 @@
   </tr>
   <tr>
     <td><strong>第 1 步</strong></td>
-    <td>前往 <a href="https://github.com/zzz178493/gpt-pojia/releases/latest"><strong>Releases 最新版本</strong></a>，下载 <code>CHAO_PORTABLE_v4.5.1_win64.zip</code>（约 120 MB）。</td>
+    <td>前往 <a href="https://github.com/zzz178493/gpt-pojia/releases/latest"><strong>Releases 最新版本</strong></a>，下载 <code>CHAO_PORTABLE_v4.6.1_win64.zip</code>（约 120 MB）。</td>
   </tr>
   <tr>
     <td><strong>第 2 步</strong></td>
@@ -131,9 +131,9 @@
   </tr>
   <tr>
     <td><strong>Windows 10 / 11 (x64)</strong></td>
-    <td><code>v4.6.0</code></td>
+    <td><code>v4.6.1</code></td>
     <td>chao 桌面便携版（免安装，9 大入口全量可用，内置 Gemini Neon XHigh / GPT-6.3 Astra / Claude Sonnet 5.6 与零残留卸载脚本）</td>
-    <td><a href="https://github.com/zzz178493/gpt-pojia/releases/download/v4.6.0/CHAO_PORTABLE_v4.6.0_win64.zip"><strong>下载 CHAO_PORTABLE_v4.6.0_win64.zip ↗</strong></a></td>
+    <td><a href="https://github.com/zzz178493/gpt-pojia/releases/download/v4.6.1/CHAO_PORTABLE_v4.6.1_win64.zip"><strong>下载 CHAO_PORTABLE_v4.6.1_win64.zip ↗</strong></a></td>
   </tr>
   <tr>
     <td><strong>全部历史版本与校验值</strong></td>
