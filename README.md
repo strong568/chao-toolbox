@@ -89,6 +89,14 @@
     <td align="center"><sub>浅色主题 · 结构化新手使用教程卡片</sub></td>
     <td align="center"><sub>深色主题 · 个人中心、版本号与一键切换外观</sub></td>
   </tr>
+  <tr>
+    <td width="50%" align="center"><a href="./docs/images/preview-antigravity-light.png"><img src="./docs/images/preview-antigravity-light.png" alt="Antigravity 反重力装甲界面" /></a></td>
+    <td width="50%" align="center"><a href="./docs/images/preview-dsh-light.png"><img src="./docs/images/preview-dsh-light.png" alt="DeepSeek Harness 破甲界面" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Antigravity 反重力装甲（集成 agarmor v3.6.0，支持一键安装、状态校验与本地代理）</sub></td>
+    <td align="center"><sub>DeepSeek Harness 破甲（集成 dsh-purge v1.9.6，支持插件安装与 AGENTS.md 注入）</sub></td>
+  </tr>
 </table>
 
 ---
