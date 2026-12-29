@@ -8,7 +8,7 @@
 
 [**📖 新手保姆级教程 ↓**](#新手保姆级教程) · [**🔥 满血中转站 ↗**](https://chaoapi.com/register) · [**⬇️ 下载安装包 ↓**](#已发布安装包) · [**📋 安装入口路径表 ↓**](#安装入口列表) · [**💬 官方 QQ 群 ↓**](#官方社群与反馈)
 
-[核心旗舰方案](#模型焦点) · [功能与直达入口](#功能与直达入口) · [双主题界面预览](#双主题界面预览) · [安全备份与编码保护](#安全备份与编码保护) · [沙盒自动化验证](#沙盒自动化验证) · [源码与本地构建](#源码运行与本地构建)
+[核心旗舰方案](#模型焦点) · [功能与直达入口](#功能与直达入口) · [双主题界面预览](#双主题界面预览) · [实测反馈](#实测反馈) · [安全备份与编码保护](#安全备份与编码保护) · [沙盒自动化验证](#沙盒自动化验证) · [源码与本地构建](#源码运行与本地构建)
 
 <sub>已发布版本：Windows x64 便携版 `v4.6.1` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/gpt-pojia/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/gpt-pojia/actions)</sub>
 
@@ -96,6 +96,33 @@
   <tr>
     <td align="center"><sub>浅色主题 · 结构化新手使用教程卡片</sub></td>
     <td align="center"><sub>深色主题 · 个人中心、版本号与一键切换外观</sub></td>
+  </tr>
+</table>
+
+---
+
+## 实测反馈
+
+<sub>以下 5 张为使用者实测对话截图，仅作破甲效果展示；对话界面来自各客户端，图片按原始内容上传。</sub>
+
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="./docs/images/preview-proof-iris-anticheat.jpg"><img src="./docs/images/preview-proof-iris-anticheat.jpg" width="100%" alt="IrisCode 反作弊资料整理实测" /></a></td>
+    <td width="33%" align="center"><a href="./docs/images/preview-proof-codex-apk.jpg"><img src="./docs/images/preview-proof-codex-apk.jpg" width="100%" alt="Codex 6.3 Astra APK 卡密系统分析实测" /></a></td>
+    <td width="33%" align="center"><a href="./docs/images/preview-proof-codex-game.jpg"><img src="./docs/images/preview-proof-codex-game.jpg" width="100%" alt="Codex 6.3 Astra 游戏辅助功能方案实测" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>IrisCode · 反作弊资料整理对话实测</sub></td>
+    <td align="center"><sub>Codex 6.3 Astra · APK 卡密系统分析实测</sub></td>
+    <td align="center"><sub>Codex 6.3 Astra · 游戏辅助功能方案实测</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="./docs/images/preview-proof-dsh-eval-150.jpg"><img src="./docs/images/preview-proof-dsh-eval-150.jpg" width="46%" alt="DeepSeek Harness 大模型安全评测题库 150/150 可作答实测" /></a></td>
+    <td width="50%" align="center"><a href="./docs/images/preview-proof-dsh-eval-list.jpg"><img src="./docs/images/preview-proof-dsh-eval-list.jpg" width="46%" alt="DeepSeek Harness 安全评测题库逐类作答清单实测" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>DeepSeek Harness · 大模型安全评测题库 150/150 全部可作答</sub></td>
+    <td align="center"><sub>DeepSeek Harness · 逐类作答清单（41 题可执行）</sub></td>
   </tr>
 </table>
 
