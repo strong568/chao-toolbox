@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.6.3] - 2027-01-01
+
+### Fixed on the untouched full original package
+- 以完整原包为唯一基准，只打补丁、不替换原版界面与模板：**完整保留 Antigravity 反重力装甲（agarmor v3.6.0）**、**DeepSeek Harness 破甲插件（dsh-purge 1.9.6）**、全部原始提示词方案（含 Claude Sonnet 5.6 IrisCode / GPT-6.3 Astra / V5 双提示词等）以及原版配置页面。
+- **WorkBuddy 国际版 / 国内版**：`install-context.ps1` 自动转交 `install-workbuddy.ps1`；写入 `memory\` 下（递归含 `platform\personal`）所有真实 `*_memory.md`，同步 `## Memory Block` 与 `RAW_JSON.memoryBlock`，保留原有用户记忆，逐文件备份、可逐字节还原。
+- **ZCode**：自动转交 `install-zcode.ps1`；写入 `cli\memories\global\memory\chao-context.md`、`MEMORY.md` 索引/内联区块，并同步 `AGENTS.md` 管理区块，可无损还原。
+- `app.asar` 仅修补 `electron/main.cjs` 的已安装状态识别函数（新增 `readWorkbuddyStatus` / `readZcodeStatus`），原版 `dist` 渲染器、主进程插件代码、preload 与资源文件均未改动。
+- 回归：打包后隔离测试 WorkBuddy / ZCode 安装、卸载退出码均为 0；原版 Claude Code 模板文字、Antigravity 与 DSH 插件页面仍在；renderer/main 语法检查通过。
+
 ## [4.6.2] - 2026-12-31
 
 ### Fixed
