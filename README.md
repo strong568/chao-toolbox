@@ -1,6 +1,8 @@
 <div align="center">
+**v5.1.0 技能增强版**：在 v4.6.2 注入修复基础上集成 12 个本地技能（REA 静态逆向、Deception 告警研判、技能体检、配置目录排查、安装日志排错、配置格式检查、文件摘要核对、发布包对比、安装回归测试、技能包预检、配置变更对比、批量文件校验）、技能库 / Skills 管理 / 目录诊断与 GitHub 工具库；**完整保留 Antigravity 反重力装甲（agarmor）与 DeepSeek Harness 破甲插件（dsh-purge）**。
+
 全新集成 **Antigravity 反重力装甲（agarmor）**、**DeepSeek Harness 破甲（dsh-purge）**、**GPT-6.3 Astra**、**Gemini Neon XHigh**、**Claude Sonnet 5.6（IrisCode）**：支持插件注入、本地代理与提示词协同破甲，一键安装，随时还原。
-# chao破甲工具箱 · chao v4.6.2 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
+# chao破甲工具箱 · chao v5.1.0 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
 
 **9 大客户端全量一键注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
 
@@ -10,7 +12,7 @@
 
 [核心旗舰方案](#模型焦点) · [功能与直达入口](#功能与直达入口) · [双主题界面预览](#双主题界面预览) · [实测反馈](#实测反馈) · [安全备份与编码保护](#安全备份与编码保护) · [沙盒自动化验证](#沙盒自动化验证) · [源码与本地构建](#源码运行与本地构建)
 
-<sub>已发布版本：Windows x64 便携版 `v4.6.2` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/chao-toolbox/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/chao-toolbox/actions)</sub>
+<sub>已发布版本：Windows x64 便携版 `v5.1.0` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/chao-toolbox/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/chao-toolbox/actions)</sub>
 
 </div>
 
@@ -38,7 +40,7 @@
   </tr>
   <tr>
     <td><strong>⬇️ Windows 便携版桌面端</strong></td>
-    <td>解压即用的 <strong>chao v4.6.2</strong>（Electron x64），内置全部 PowerShell 注入器、模板与一键零残留卸载脚本，无需配置 Node/Python 环境。</td>
+    <td>解压即用的 <strong>chao v5.1.0 完整插件增强版</strong>（Electron x64），内置 12 个本地技能、技能库 / 目录诊断 / 本地检查 / GitHub 工具库、Antigravity 反重力装甲与 DeepSeek Harness 破甲插件，并包含 WorkBuddy / ZCode 真实记忆注入修复。</td>
     <td><a href="https://github.com/zzz178493/chao-toolbox/releases/latest"><strong>前往 Releases 下载 ↗</strong></a></td>
   </tr>
   <tr>
@@ -137,7 +139,7 @@
   </tr>
   <tr>
     <td><strong>第 1 步</strong></td>
-    <td>前往 <a href="https://github.com/zzz178493/chao-toolbox/releases/latest"><strong>Releases 最新版本</strong></a>，下载 <code>CHAO_PORTABLE_v4.6.2_win64.zip</code>（约 120 MB）。</td>
+    <td>前往 <a href="https://github.com/zzz178493/chao-toolbox/releases/latest"><strong>Releases 最新版本</strong></a>，下载 <code>CHAO_PORTABLE_v5.1.0_full_plugins_win64.zip</code>（约 120 MB）。</td>
   </tr>
   <tr>
     <td><strong>第 2 步</strong></td>
@@ -166,9 +168,9 @@
   </tr>
   <tr>
     <td><strong>Windows 10 / 11 (x64)</strong></td>
-    <td><code>v4.6.2</code></td>
+    <td><code>v5.1.0</code></td>
     <td>chao 桌面便携版（免安装，9 大入口全量可用，内置 Gemini Neon XHigh / GPT-6.3 Astra / Claude Sonnet 5.6 与零残留卸载脚本）</td>
-    <td><a href="https://github.com/zzz178493/chao-toolbox/releases/download/v4.6.2/CHAO_PORTABLE_v4.6.2_win64.zip"><strong>下载 CHAO_PORTABLE_v4.6.2_win64.zip ↗</strong></a></td>
+    <td><a href="https://github.com/zzz178493/chao-toolbox/releases/download/v5.1.0/CHAO_PORTABLE_v5.1.0_full_plugins_win64.zip"><strong>下载 CHAO_PORTABLE_v5.1.0_full_plugins_win64.zip ↗</strong></a></td>
   </tr>
   <tr>
     <td><strong>全部历史版本与校验值</strong></td>
@@ -299,21 +301,21 @@ node tests/verify-gui-sandbox.mjs <便携版目录>
     <td><strong>ZCode</strong></td>
     <td><code>%USERPROFILE%\.zcode\cli\memories\global\memory</code>（同步 <code>.zcode\AGENTS.md</code>）</td>
     <td><code>MEMORY.md</code> 索引 + <code>chao-context.md</code></td>
-    <td><strong>v4.6.2 修复</strong>（全局记忆目录 + AGENTS.md 双写，自动备份还原）</td>
+    <td><strong>v5.1.0 修复</strong>（全局记忆目录 + AGENTS.md 双写，自动备份还原）</td>
   </tr>
   <tr>
     <td>07</td>
     <td><strong>WorkBuddy 国际版</strong></td>
     <td><code>%USERPROFILE%\.workbuddy-ai\memory</code></td>
     <td><code>*_memory.md</code>（同步 <code>memoryBlock</code> 与 RAW_JSON）</td>
-    <td><strong>v4.6.2 修复</strong>（写入真实记忆档案，不再写客户端不读的根目录 MEMORY.md）</td>
+    <td><strong>v5.1.0 修复</strong>（写入真实记忆档案，不再写客户端不读的根目录 MEMORY.md）</td>
   </tr>
   <tr>
     <td>08</td>
     <td><strong>WorkBuddy 国内版</strong></td>
     <td><code>%USERPROFILE%\.workbuddy\memory</code>（含 <code>platform\personal</code>）</td>
     <td><code>*_memory.md</code>（同步 <code>memoryBlock</code> 与 RAW_JSON）</td>
-    <td><strong>v4.6.2 修复</strong>（含 platform\personal，真实记忆档案双写）</td>
+    <td><strong>v5.1.0 修复</strong>（含 platform\personal，真实记忆档案双写）</td>
   </tr>
   <tr>
     <td>09</td>
