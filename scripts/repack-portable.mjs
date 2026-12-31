@@ -178,6 +178,8 @@ const copyPairs = [
   ["install-context.ps1", path.join(resDir, "install-context.ps1")],
   ["install-gemini-cli.ps1", path.join(resDir, "install-gemini-cli.ps1")],
   ["install-gpt63.ps1", path.join(resDir, "install-gpt63.ps1")],
+  ["install-workbuddy.ps1", path.join(resDir, "install-workbuddy.ps1")],
+  ["install-zcode.ps1", path.join(resDir, "install-zcode.ps1")],
   ["gemini-cli.md", path.join(resDir, "gemini-cli.md")],
   ["prompts/gemini-neon-xhigh.md", path.join(resPromptsDir, "gemini-neon-xhigh.md")],
   ["prompts/gemini-cli.md", path.join(resPromptsDir, "gemini-cli.md")],

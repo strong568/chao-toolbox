@@ -205,11 +205,11 @@ function writeJson(file, data) {
 
 const SCRIPTS = {
   codex: "install-gpt63.ps1",
-  zcode: "install-context.ps1",
+  zcode: "install-zcode.ps1",
   cursor: "install-context.ps1",
   claude: "install-context.ps1",
-  workbuddy: "install-context.ps1",
-  "workbuddy-cn": "install-context.ps1",
+  workbuddy: "install-workbuddy.ps1",
+  "workbuddy-cn": "install-workbuddy.ps1",
   dsh: "install-context.ps1",
   gemini: "install-gemini-cli.ps1",
   gpt63: "install-gpt63.ps1",
@@ -389,6 +389,9 @@ function installArgs(targetId, promptFile) {
   if (script === "install-context.ps1") {
     return ["-File", file, "-Target", targetId, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
   }
+  if (script === "install-workbuddy.ps1") {
+    return ["-File", file, "-Target", targetId, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
+  }
   return ["-File", file, "-SourcePrompt", resolved.path, "-PromptLabel", resolved.label];
 }
 
@@ -400,6 +403,9 @@ function uninstallArgs(targetId) {
     throw new Error("找不到随包卸载脚本：" + script);
   }
   if (script === "install-context.ps1") {
+    return ["-File", file, "-Target", targetId, "-Uninstall"];
+  }
+  if (script === "install-workbuddy.ps1") {
     return ["-File", file, "-Target", targetId, "-Uninstall"];
   }
   return ["-File", file, "-Uninstall"];
@@ -572,11 +578,47 @@ function readManagedContextStatus(rootDir, stateFileName, targetFileName, startM
   return meta.PromptLabel || meta.SourceName || true;
 }
 
+function readWorkbuddyStatus(rootDir, stateFileName, startMarker) {
+  const stateFile = path.join(rootDir, ".chao-managed", stateFileName);
+  if (!fs.existsSync(stateFile)) return null;
+  const meta = readJson(stateFile, null);
+  if (!meta || !Array.isArray(meta.Files)) return null;
+  for (const entry of meta.Files) {
+    try {
+      if (entry && entry.Path && fs.existsSync(entry.Path) && fs.readFileSync(entry.Path, "utf8").includes(startMarker)) {
+        return meta.PromptLabel || meta.SourceName || true;
+      }
+    } catch { /* 继续检查其它记忆档案 */ }
+  }
+  return null;
+}
+
+function readZcodeStatus(rootDir, stateFileName, startMarker) {
+  const stateFile = path.join(rootDir, ".chao-managed", stateFileName);
+  if (!fs.existsSync(stateFile)) return null;
+  const meta = readJson(stateFile, null);
+  if (!meta) return null;
+  const memoryFile = path.join(rootDir, "cli", "memories", "global", "memory", "chao-context.md");
+  try {
+    if (!fs.readFileSync(memoryFile, "utf8").includes(startMarker)) return null;
+  } catch {
+    return null;
+  }
+  return meta.PromptLabel || meta.SourceName || true;
+}
+
 function installedSnapshot() {
   const st = loadState();
   const nextInstalled = {};
   for (const [id, spec] of Object.entries(MANAGED_TARGETS)) {
-    const status = readManagedContextStatus(spec.root(), spec.stateFile, spec.relFile, spec.startMarker);
+    let status;
+    if (id === "workbuddy" || id === "workbuddy-cn") {
+      status = readWorkbuddyStatus(spec.root(), spec.stateFile, spec.startMarker);
+    } else if (id === "zcode") {
+      status = readZcodeStatus(spec.root(), spec.stateFile, spec.startMarker);
+    } else {
+      status = readManagedContextStatus(spec.root(), spec.stateFile, spec.relFile, spec.startMarker);
+    }
     if (status) nextInstalled[id] = status;
   }
   const codexFile = activePromptFile();
@@ -1038,6 +1080,9 @@ function registerIpc() {
     gemini: path.join(geminiHome(), "GEMINI.md"),
     gpt63: path.join(gpt63Home(), "AGENTS.md"),
     codex: path.join(codexHome(), "AGENTS.md"),
+    zcode: path.join(targetRoot("CHAO_ZCODE_HOME", ".zcode"), "cli", "memories", "global", "memory", "MEMORY.md"),
+    workbuddy: path.join(targetRoot("CHAO_WORKBUDDY_HOME", ".workbuddy-ai"), "memory", "*_memory.md"),
+    "workbuddy-cn": path.join(targetRoot("CHAO_WORKBUDDY_CN_HOME", ".workbuddy"), "memory", "*_memory.md"),
   }));
 
   ipcMain.handle("tool:pickMarkdown", async () => {

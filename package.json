@@ -1,7 +1,7 @@
 {
   "name": "chao",
-  "version": "4.6.1",
-  "description": "chao · 桌面上下文注入管理工具（支持 Gemini CLI 与 GPT-6.3）",
+  "version": "4.6.2",
+  "description": "chao破甲工具箱：AI 客户端上下文注入管理工具（支持 Gemini CLI、Codex、Claude Code、Cursor、ZCode、WorkBuddy、DeepSeek Harness）",
   "main": "electron/main.cjs",
   "scripts": {
     "build:renderer": "node scripts/assemble-dist.mjs",

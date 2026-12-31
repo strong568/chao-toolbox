@@ -1,4 +1,4 @@
-﻿# =============================================================================
+# =============================================================================
 #  chao · 便携版完全卸载
 #
 #  便携版没有安装器，删掉文件夹就等于卸载 —— 但直接删文件夹会留下：
@@ -85,9 +85,21 @@ Start-Sleep -Seconds 2
 Write-Host '[2/6] 清除注入到 AI 工具里的提示词'
 $ctxScript = Join-Path $AppDir 'resources\install-context.ps1'
 if (Test-Path -LiteralPath $ctxScript) {
-  foreach ($tid in @('gemini', 'gpt63', 'claude', 'cursor', 'zcode', 'dsh', 'workbuddy', 'workbuddy-cn')) {
+  foreach ($tid in @('gemini', 'gpt63', 'claude', 'cursor', 'dsh')) {
     & powershell -NoProfile -ExecutionPolicy Bypass -File $ctxScript -Target $tid -Uninstall
     Write-Host ("  {0} 卸载退出码: {1}（0=已完成）" -f $tid, $LASTEXITCODE)
+  }
+  $wbScript = Join-Path $AppDir 'resources\install-workbuddy.ps1'
+  if (Test-Path -LiteralPath $wbScript) {
+    foreach ($tid in @('workbuddy', 'workbuddy-cn')) {
+      & powershell -NoProfile -ExecutionPolicy Bypass -File $wbScript -Target $tid -Uninstall
+      Write-Host ("  {0} 卸载退出码: {1}（0=已完成）" -f $tid, $LASTEXITCODE)
+    }
+  }
+  $zcScript = Join-Path $AppDir 'resources\install-zcode.ps1'
+  if (Test-Path -LiteralPath $zcScript) {
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $zcScript -Uninstall
+    Write-Host ("  {0} 卸载退出码: {1}（0=已完成）" -f 'zcode', $LASTEXITCODE)
   }
 } else {
   foreach ($managedScript in @(

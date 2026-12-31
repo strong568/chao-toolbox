@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.6.2] - 2026-12-31
+
+### Fixed
+- **WorkBuddy 国际版 / 国内版注入不生效**：v4.6.0 误写到客户端不读取的根目录 `MEMORY.md`。现改用 `install-workbuddy.ps1`，写入 `memory\` 下（递归，含 `platform\personal`）所有真实的 `*_memory.md` 档案，同步更新 `## Memory Block` 与 `RAW_JSON_START` 中的 `memoryBlock`；保留原有用户记忆并追加管理区块，逐文件备份，卸载可逐字节还原。找不到任何记忆档案时明确报错，不再假装成功。
+- **ZCode 注入不生效**：现改用 `install-zcode.ps1`，同时写入 `~/.zcode/cli/memories/global/memory/chao-context.md`（带 frontmatter 的全局记忆条目）、在 `MEMORY.md` 追加索引与内联管理区块，并继续同步 `~/.zcode/AGENTS.md` 管理区块；自动备份，卸载可无损还原。
+- 界面上的已安装绿点现在按真实写入位置校验（WorkBuddy 校验记忆档案中的管理区块，ZCode 校验全局记忆条目），不再只看错误的占位文件。
+- 便携版卸载脚本同步改为调用新的 WorkBuddy / ZCode 专用卸载器。
+
+### Validation
+- 新增隔离回归测试：WorkBuddy 旧格式自动升级 RAW_JSON、保留用户记忆、幂等重装、逐字节还原、`.bak` 不动、无档案时报错；ZCode 三处写入、幂等重装、保留旧索引、卸载逐字节还原，全部断言通过。
+
 ## [4.6.1] - 2026-12-29
 
 ### Changed
