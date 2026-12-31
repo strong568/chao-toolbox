@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 便携版卸载脚本同步改为调用新的 WorkBuddy / ZCode 专用卸载器。
 
 ### Validation
-- 新增隔离回归测试：WorkBuddy 旧格式自动升级 RAW_JSON、保留用户记忆、幂等重装、逐字节还原、`.bak` 不动、无档案时报错；ZCode 三处写入、幂等重装、保留旧索引、卸载逐字节还原，全部断言通过。
+- 新增隔离回归测试（32 项断言）：WorkBuddy 旧格式自动升级 RAW_JSON、保留用户记忆、幂等重装、逐字节还原、`.bak` 不动、无档案时报错；ZCode 三处写入、幂等重装、保留旧索引、卸载逐字节还原，全部通过。
 
 ## [4.6.1] - 2026-12-29
 
