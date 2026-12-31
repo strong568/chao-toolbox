@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.1.0] - 2027-01-01
+
+### Added
+- 合并 GPT 制作的 12 技能增强版工作台：REA 静态逆向、Deception 告警研判、技能体检、配置目录排查、安装日志排错、配置格式检查、文件摘要核对、发布包对比、安装回归测试、技能包预检、配置变更对比、批量文件校验；包含技能库 / Skills 管理 / 目录诊断 / 本地检查 / GitHub 工具库。
+- 安装包：`CHAO_PORTABLE_v5.1.0_skills_win64.zip`（Windows x64 便携版，解压运行 `portable\portable\chao.exe`）。
+
+### Fixed / merged
+- 在技能增强版工作台中保留 v4.6.2 的真实注入修复：WorkBuddy 国际版与国内版写入 `memory\` 下所有真实 `*_memory.md`（递归含 `platform\personal`），同步 `## Memory Block` 与 `RAW_JSON.memoryBlock`；ZCode 同步写入 `cli\memories\global\memory\chao-context.md`、`MEMORY.md` 索引与 `AGENTS.md` 管理区块。
+- 技能增强版合并层新增专用 Node 注入器，支持备份、幂等重装、修改后保内容卸载与原样恢复。
+- 默认 WorkBuddy 目录改为 `~\.workbuddy-ai\memory` / `~\.workbuddy\memory`，不再要求先猜工作区。
+
 ## [4.6.2] - 2026-12-31
 
 ### Fixed
