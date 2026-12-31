@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.6.4] - 2027-01-01
+
+### Added
+- **Muse 破甲（四文件增量模块）**：新增「Muse 破甲」入口，内置 `SOUL.md`、`AGENTS.md`、`USER.md`、`MEMORY.md` 四份模块，支持复制全文、查看全文、复制粘贴步骤与 6 条验证探针；页面只读展示与复制，不改动其他功能、不发起网络请求。
+- **技能库 · 一键安装**：侧栏新增「技能库」，内置离线技能目录，支持单项一键安装、安装全部可用技能、查看详情、复制示例、Codex 技能目录识别与启停管理；集成本地检查、REA 静态分析、目录诊断与技能体检。
+
+### Kept
+- 完整保留 Antigravity 反重力装甲、DeepSeek Harness 破甲插件、原版模板与配置页面，以及 WorkBuddy / ZCode 注入修复。
+- 界面版本徽标与包内 `package.json` 同步为 `4.6.4`。
+- 安装包：`CHAO_PORTABLE_v4.6.4_full_win64.zip`。
+
 ## [4.6.3] - 2027-01-01
 
 ### Fixed on the untouched full original package
