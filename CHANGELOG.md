@@ -5,17 +5,6 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.1.0] - 2027-01-01
-
-### Added
-- 12 个本地技能与技能库 / Skills 管理 / 目录诊断 / 本地检查 / GitHub 工具库。
-- **完整保留 Antigravity 反重力装甲（agarmor v3.6.0）与 DeepSeek Harness 破甲插件（dsh-purge 1.9.6）**：合并版恢复了 original 的插件页面、`tool:agarmor` / `tool:dshpurge` 主进程处理器、preload 桥接，以及 `resources/agarmor`、`resources/dsh-purge` 全部引擎文件。
-- 保留 v4.6.2 的 WorkBuddy / ZCode 真实记忆注入修复（专用 Node 注入器）。
-
-### Note
-- 本版以完整原包为基准做非破坏性合并，不再用精简源码覆盖 `app.asar`。
-- 安装包：`CHAO_PORTABLE_v5.1.0_full_plugins_win64.zip`。
-
 ## [4.6.2] - 2026-12-31
 
 ### Fixed
