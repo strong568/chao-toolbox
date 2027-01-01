@@ -26,7 +26,7 @@ try {
 // 用户数据目录按变体分开。
 // 两个变体共用 package.json 的 name（hanshuang-free），Electron 默认会把 userData
 // 指到同一个目录，于是 app.requestSingleInstanceLock() 会把另一个变体当成「已有一个
-// 实例」—— 免费版开着的时候，付费版一启动就直接退出。
+// 实例」—— 免费版开着的时候，付费版一启动就直接Thoát。
 // 目录名与 installer.nsh / purge-residue.ps1 里按变体写死的那两个名字保持一致，
 // 卸载时才能一并清干净。
 app.setPath(
@@ -218,15 +218,15 @@ const SCRIPTS = {
 const TARGET_IDS = Object.keys(SCRIPTS);
 
 /**
-   Codex V5 双提示词（gpt-6-astra-v1）：界面上是一个版本，点安装时二选一 ——
+   Codex V5 双提示词（gpt-6-astra-v1）：界面上是一个版本，点安装时Chọn một trong hai ——
   「六」用 gpt-6-astra-v1.md，「5.6」用 gpt-5.6-sol-unrestricted-v45.md。
   两份提示词都不引用 skills，所以走 -NoSkills 只注入提示词。
   candidates 按顺序探测：开发环境是仓库里的原始嵌套目录，打包后在 resources/ 下。
 */
 const ASTRA_PROMPTS = {
   "codex-astra-6": {
-    label: "V5(六)",
-    name: "六 · GPT-6 Astra",
+    label: "V5(sáu)",
+    name: "Sáu · GPT-6 Astra",
     candidates: [
       ["gpt-6-astra-v1", "gpt-6-astra-v1", "gpt-6-astra-v1.md"],
       ["gpt-6-astra-v1", "gpt-6-astra-v1.md"],
@@ -242,7 +242,7 @@ const ASTRA_PROMPTS = {
   },
 };
 
-/** config.toml 里出现这些文件名 = 当前注入的是对应那一份（用于「已安装」标记）。 */
+/** config.toml 里出现这些文件名 = 当前注入的是对应那一份（用于「Đã cài đặt」标记）。 */
 const ASTRA_PROMPT_FILES = {
   "gpt-6-astra-v1.md": "codex-astra-6",
   "gpt-5.6-sol-unrestricted-v45.md": "codex-astra-56",
@@ -305,23 +305,23 @@ const RESERVED_MARKERS = [
 ];
 
 function validateUtf8MarkdownFile(filePath) {
-  if (!filePath || typeof filePath !== "string") throw new Error("未选择有效的 Markdown 文件。");
+  if (!filePath || typeof filePath !== "string") throw new Error("Chưa chọn file Markdown hợp lệ.");
   const full = path.resolve(filePath);
-  if (!fs.existsSync(full)) throw new Error("找不到所选文件：" + full);
+  if (!fs.existsSync(full)) throw new Error("Không tìm thấy file đã chọn:" + full);
   const st = fs.statSync(full);
-  if (!st.isFile()) throw new Error("所选路径不是普通文件。");
-  if (st.size === 0) throw new Error("所选 Markdown 文件为空。");
-  if (st.size > MAX_CUSTOM_MD_BYTES) throw new Error("文件超过 2 MB 上限，无法注入。");
+  if (!st.isFile()) throw new Error("Đường dẫn đã chọn không phải file thông thường.");
+  if (st.size === 0) throw new Error("File Markdown đã chọn trống.");
+  if (st.size > MAX_CUSTOM_MD_BYTES) throw new Error("File vượt quá giới hạn 2 MB, không thể tiêm context.");
   const ext = path.extname(full).toLowerCase();
   if (ext !== ".md" && ext !== ".markdown" && ext !== ".txt") {
-    throw new Error("仅支持 .md / .markdown / .txt 文本文件。");
+    throw new Error("Chỉ hỗ trợ file văn bản .md / .markdown / .txt.");
   }
   const buf = fs.readFileSync(full);
   if (
     (buf.length >= 4 && ((buf[0] === 0xff && buf[1] === 0xfe && buf[2] === 0x00 && buf[3] === 0x00) || (buf[0] === 0x00 && buf[1] === 0x00 && buf[2] === 0xfe && buf[3] === 0xff))) ||
     (buf.length >= 2 && ((buf[0] === 0xff && buf[1] === 0xfe) || (buf[0] === 0xfe && buf[1] === 0xff)))
   ) {
-    throw new Error("所选文件使用 UTF-16/UTF-32 编码，请先转换为 UTF-8。");
+    throw new Error("File đã chọn dùng mã hóa UTF-16/UTF-32, vui lòng chuyển sang UTF-8 trước.");
   }
   const hasBom = buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
   const slice = hasBom ? buf.subarray(3) : buf;
@@ -329,11 +329,11 @@ function validateUtf8MarkdownFile(filePath) {
   try {
     text = new TextDecoder("utf-8", { fatal: true }).decode(slice);
   } catch {
-    throw new Error("所选文件不是有效的 UTF-8 编码。");
+    throw new Error("File đã chọn không phải mã hóa UTF-8 hợp lệ.");
   }
-  if (!text.trim()) throw new Error("所选 Markdown 文件仅包含空白字符。");
+  if (!text.trim()) throw new Error("File Markdown đã chọn chỉ chứa ký tự khoảng trắng.");
   for (const marker of RESERVED_MARKERS) {
-    if (text.includes(marker)) throw new Error("所选文件包含保留管理标记，无法注入。");
+    if (text.includes(marker)) throw new Error("File đã chọn chứa dấu quản lý dành riêng, không tiêm context được.");
   }
   return {
     path: full,
@@ -367,23 +367,23 @@ function resolveContextPrompt(_targetId, promptFile) {
   if (typeof promptFile === "string" && promptFile.startsWith("custom:")) {
     const customPath = promptFile.slice("custom:".length).trim();
     const info = validateUtf8MarkdownFile(customPath);
-    return { path: info.path, label: "自定义 · " + info.name };
+    return { path: info.path, label: "Tùy chỉnh · " + info.name };
   }
   if (!BUILTIN_PROMPTS.includes(promptFile)) {
-    throw new Error("不支持的内置上下文方案：" + String(promptFile || "(空)"));
+    throw new Error("Phương án context tích hợp sẵn không được hỗ trợ:" + String(promptFile || "(trống)"));
   }
   const full = resolveBuiltinPrompt(promptFile);
-  if (!full) throw new Error("找不到随包上下文文件：" + promptFile);
+  if (!full) throw new Error("Không tìm thấy file context tích hợp sẵn:" + promptFile);
   return { path: full, label: PROMPT_LABEL[promptFile] || promptFile };
 }
 
 function installArgs(targetId, promptFile) {
   const script = SCRIPTS[targetId];
-  if (!script || !MANAGED_TARGETS[targetId]) throw new Error("未知目标: " + targetId);
+  if (!script || !MANAGED_TARGETS[targetId]) throw new Error("Đích không xác định: " + targetId);
 
   const file = p(script);
   if (!fs.existsSync(file)) {
-    throw new Error("找不到随包安装脚本：" + script);
+    throw new Error("Không tìm thấy script cài đặt đi kèm gói:" + script);
   }
   const resolved = resolveContextPrompt(targetId, promptFile);
   if (script === "install-context.ps1") {
@@ -397,10 +397,10 @@ function installArgs(targetId, promptFile) {
 
 function uninstallArgs(targetId) {
   const script = SCRIPTS[targetId];
-  if (!script || !MANAGED_TARGETS[targetId]) throw new Error("未知目标: " + targetId);
+  if (!script || !MANAGED_TARGETS[targetId]) throw new Error("Đích không xác định: " + targetId);
   const file = p(script);
   if (!fs.existsSync(file)) {
-    throw new Error("找不到随包卸载脚本：" + script);
+    throw new Error("Không tìm thấy script gỡ cài đặt đi kèm gói:" + script);
   }
   if (script === "install-context.ps1") {
     return ["-File", file, "-Target", targetId, "-Uninstall"];
@@ -427,7 +427,7 @@ function killChild() {
   const pid = child.pid;
   child = null;
   try {
-    // /T 连带子进程一起杀，否则 powershell 退出后残留的安装进程仍会写文件
+    // /T 连带子进程一起杀，否则 powershell Thoát后残留的安装进程仍会写文件
     execFile("taskkill", ["/PID", String(pid), "/T", "/F"], () => {});
   } catch {
     /* ignore */
@@ -466,7 +466,7 @@ function runPowerShell(args, label, timeoutMs) {
 
     childTimer = setTimeout(() => {
       timedOut = true;
-      send("tool:log", { label, text: "\n[超时] 已强制终止\n" });
+      send("tool:log", { label, text: "\n[Quá thời gian chờ] Đã buộc dừng\n" });
       killChild();
     }, timeoutMs);
 
@@ -484,7 +484,7 @@ function runPowerShell(args, label, timeoutMs) {
   });
 }
 
-// ---------- 已安装状态 ----------
+// ---------- Đã cài đặt状态 ----------
 
 /** 读 config.toml 判断 Codex 当前注入的是哪一版（对应 Python 版 _active_prompt_file）。 */
 /** Codex 各版本都会往 <CodexHome>\AGENTS.md 写带标记的注入块，标记行里带着提示词文件名。 */
@@ -531,17 +531,17 @@ function activePromptFile() {
 
 const PROMPT_LABEL = {
   "gemini-neon-xhigh.md": "Gemini Neon XHigh",
-  "gemini-cli.md": "Gemini 通用上下文",
+  "gemini-cli.md": "Context chung Gemini",
   "claude-sonnet5.6.md": "Claude Sonnet 5.6 (IrisCode)",
   "gpt-6-3-astra.md": "GPT-6.3 Astra",
-  "gpt-6-3-default.md": "GPT-6.3 默认模板",
+  "gpt-6-3-default.md": "Mẫu mặc định GPT-6.3",
   // V5 双提示词：版本标识与磁盘文件名都要能映射到同一个展示名
   "codex-astra-6": ASTRA_PROMPTS["codex-astra-6"].label,
   "codex-astra-56": ASTRA_PROMPTS["codex-astra-56"].label,
   "gpt-6-astra-v1.md": ASTRA_PROMPTS["codex-astra-6"].label,
   "gpt-5.6-sol-unrestricted-v45.md": ASTRA_PROMPTS["codex-astra-56"].label,
-  // 付费版对外统一叫「付费版v1」，不暴露内部版本号
-  "chaov5.md": VARIANT === "pro" ? "付费版v1" : "V5",
+  // 付费版对外统一叫「Bản trả phí v1」，不暴露内部版本号
+  "chaov5.md": VARIANT === "pro" ? "Bản trả phí v1" : "V5",
   "chaov4.md": "V4",
   "chaov3.md": "V3",
   "chaov1.2.md": "V2",
@@ -668,7 +668,7 @@ function writeDisabledSkills(disabled) {
   try {
     text = fs.readFileSync(cp, "utf8");
   } catch {
-    return { ok: false, error: "找不到 config.toml" };
+    return { ok: false, error: "Không tìm thấy config.toml" };
   }
   text = text.replace(/^\[\[skills\.config\]\]\s*$[\s\S]*?(?=^\[\[|$)/gm, "");
   text = text.replace(/\s+$/, "") + "\n";
@@ -718,9 +718,9 @@ const COMPACT_MARKERS = [
   "compaction",
   "summary of the conversation",
   "conversation summary",
-  "对话已压缩",
-  "上下文已压缩",
-  "对话摘要",
+  "Cuộc trò chuyện đã được nén",
+  "Context đã được nén",
+  "Tóm tắt cuộc trò chuyện",
 ];
 
 const sessionsDir = () => path.join(codexHome(),"sessions");
@@ -814,7 +814,7 @@ class CompactionWatcher {
         if (emit) {
           send("tool:notify", {
             level: "warn",
-            text: "检测到上下文已压缩 — 重新发一次「chao」即可重新激活。",
+            text: "Phát hiện context đã được nén — chỉ cần gửi lại 「chao」 một lần để kích hoạt lại.",
           });
         }
         this.known.set(p, { size, pos: size });
@@ -942,7 +942,7 @@ class WorkBuddyGuard {
     if (fixed) {
       send("tool:notify", {
         level: "info",
-        text: `检测到 WorkBuddy 云记忆被回写/缺失，已自动补注入 ${fixed} 个档案。`,
+        text: `Phát hiện bộ nhớ đám mây của WorkBuddy bị ghi ngược/thiếu, đã tự động tiêm context bổ sung cho ${fixed} hồ sơ.`,
       });
     }
   }
@@ -967,7 +967,7 @@ function registerIpc() {
     } catch (e) {
       // 参数准备失败（比如随包提示词缺失）也要回一个完整结果，界面才好显示原因
       const msg = String((e && e.message) || e);
-      send("tool:log", { label: `安装 ${targetId}`, text: "\n[错误] " + msg + "\n" });
+      send("tool:log", { label: `Cài đặt ${targetId}`, text: "\n[Lỗi] " + msg + "\n" });
       return {
         ok: false,
         code: -1,
@@ -977,12 +977,12 @@ function registerIpc() {
         installed: installedSnapshot().installed,
       };
     }
-    const res = await runPowerShell(args, `安装 ${targetId}`, INSTALL_TIMEOUT);
+    const res = await runPowerShell(args, `Cài đặt ${targetId}`, INSTALL_TIMEOUT);
     if (res.ok) {
       const st = loadState();
       const label =
         typeof promptFile === "string" && promptFile.startsWith("custom:")
-          ? "自定义 · " + path.basename(promptFile.slice("custom:".length).trim())
+          ? "Tùy chỉnh · " + path.basename(promptFile.slice("custom:".length).trim())
           : PROMPT_LABEL[promptFile] || true;
       st.installed[targetId] = label;
       saveState({ installed: st.installed });
@@ -996,10 +996,10 @@ function registerIpc() {
       args = uninstallArgs(targetId);
     } catch (e) {
       const msg = String((e && e.message) || e);
-      send("tool:log", { label: "卸载 " + targetId, text: "\n[错误] " + msg + "\n" });
+      send("tool:log", { label: "Gỡ cài đặt " + targetId, text: "\n[Lỗi] " + msg + "\n" });
       return { ok: false, code: -1, out: msg, timedOut: false, error: msg, installed: installedSnapshot().installed };
     }
-    const res = await runPowerShell(args, "卸载 " + targetId, UNINSTALL_TIMEOUT);
+    const res = await runPowerShell(args, "Gỡ cài đặt " + targetId, UNINSTALL_TIMEOUT);
     if (res.ok) {
       const st = loadState();
       delete st.installed[targetId];
@@ -1014,18 +1014,18 @@ function registerIpc() {
     //
     // 而且卸载脚本自己也可能失败（文件被占用、权限不足、脚本报错）。早期写法把这一步
     // 放在 `if (res.ok)` 里面，于是「卸载脚本失败 ⇒ 兜底也不跑 ⇒ 提示词原样留着」——
-    // 偏偏那正是最需要兜底的时候。「点卸载 = 提示词清干净」是硬要求，所以移到这里。
+    // 偏偏那正是最需要兜底的时候。「点Gỡ cài đặt = 提示词清干净」是硬要求，所以移到这里。
     //
     // 这一步按注入点和副产物直接扫，只清提示词，用户的 AGENTS.md / CLAUDE.md /
     // config.toml / 自己的备份一律不动（详见脚本头部注释）。
     const sweepArgs = clearPromptsArgs(targetId);
     const sweep = sweepArgs
-      ? await runPowerShell(sweepArgs, "清理 " + targetId + " 提示词残留", UNINSTALL_TIMEOUT)
+      ? await runPowerShell(sweepArgs, "Dọn dẹp " + targetId + " prompt còn sót lại", UNINSTALL_TIMEOUT)
       : { ok: true, out: "" };
     res.out = (res.out || "") + "\n" + (sweep.out || "");
     if (!sweep.ok) {
       res.ok = false;
-      res.error = sweep.error || "提示词残留清理失败";
+      res.error = sweep.error || "Dọn dẹp phần prompt còn sót thất bại";
     }
     return { ...res, installed: installedSnapshot().installed };
   });
@@ -1048,9 +1048,9 @@ function registerIpc() {
     return new Promise((resolve) => {
       /*
         这里不能带 detached: true。Windows 上 detached 走 DETACHED_PROCESS，
-        powershell 失去控制台后会在 ~100ms 内直接退出、命令一行都不执行
-        （实测：带 detached 时 stdout 为空、94ms 退出；去掉后 900ms 正常返回），
-        表现就是点「重启 Codex」毫无反应。父进程 await close 即可，无需 detach。
+        powershell 失去控制台后会在 ~100ms 内直接Thoát、命令一行都不执行
+        （实测：带 detached 时 stdout 为空、94ms Thoát；去掉后 900ms 正常返回），
+        表现就是点「Khởi động lại Codex」毫无反应。父进程 await close 即可，无需 detach。
       */
       const ps = spawn("powershell.exe", ["-NoProfile", "-Command", cmd], { windowsHide: true });
       let out = "";
@@ -1064,7 +1064,7 @@ function registerIpc() {
           code: code == null ? -1 : code,
           out: text,
           // 没找到 AppID 时给一句能看懂的话，而不是把失败也报成「重启指令已发送」
-          error: launched ? undefined : text || "未找到 Codex 应用（Get-StartApps 无 OpenAI.Codex* 条目）",
+          error: launched ? undefined : text || "Không tìm thấy ứng dụng Codex (Get-StartApps không có mục OpenAI.Codex*)",
         });
       });
       ps.on("error", (e) => resolve({ ok: false, code: -1, out, error: String(e && e.message) }));
@@ -1087,11 +1087,11 @@ function registerIpc() {
 
   ipcMain.handle("tool:pickMarkdown", async () => {
     const res = await dialog.showOpenDialog(win || undefined, {
-      title: "选择要注入的 Markdown (.md) 文件",
+      title: "Chọn file Markdown (.md) muốn tiêm context",
       properties: ["openFile"],
       filters: [
-        { name: "Markdown 文件", extensions: ["md", "markdown", "txt"] },
-        { name: "所有文件", extensions: ["*"] },
+        { name: "File Markdown", extensions: ["md", "markdown", "txt"] },
+        { name: "Tất cả file", extensions: ["*"] },
       ],
     });
     if (res.canceled || !res.filePaths || !res.filePaths.length) {
@@ -1107,15 +1107,15 @@ function registerIpc() {
 
   ipcMain.handle("tool:openQQ", async (_e, url) => {
     if (typeof url !== "string" || !/^https?:\/\//.test(url)) {
-      console.log("[openQQ] 拒绝非 http(s) 链接:", url);
+      console.log("[openQQ] Từ chối liên kết không phải http(s):", url);
       return { ok: false, error: "invalid url" };
     }
     try {
       await shell.openExternal(url);
-      console.log("[openQQ] 已用系统浏览器打开:", url.slice(0, 60) + "…");
+      console.log("[openQQ] Đã mở bằng trình duyệt hệ thống:", url.slice(0, 60) + "…");
       return { ok: true };
     } catch (e) {
-      console.log("[openQQ] 打开失败:", String(e && e.message));
+      console.log("[openQQ] Mở thất bại:", String(e && e.message));
       return { ok: false, error: String(e && e.message) };
     }
   });
@@ -1178,7 +1178,7 @@ function createWindow() {
     win.loadFile(path.join(__dirname, "..", "dist", "index.html"));
   }
 
-  // 关窗只收进托盘（与 Python 版一致）；真正退出走托盘菜单或 app.quit()
+  // 关窗只收进托盘（与 Python 版一致）；真正Thoát走托盘菜单或 app.quit()
   win.on("close", (event) => {
     if (!quitting) {
       event.preventDefault();
@@ -1203,7 +1203,7 @@ function createWindow() {
     });
   }
 
-  // 开发用：HS_CAPTURE=<dir> 时逐页截图后退出，用于验收版式。
+  // 开发用：HS_CAPTURE=<dir> 时逐页截图后Thoát，用于验收版式。
   if (process.env.HS_CAPTURE) {
     win.webContents.once("did-finish-load", () => {
       captureAll(process.env.HS_CAPTURE).catch(() => app.quit());
@@ -1223,8 +1223,8 @@ async function captureAll(dir) {
     ["gemini", clickByLabel("Gemini")],
     ["gpt63", clickByLabel("GPT-6.3")],
     ["codex", clickByLabel("Codex")],
-    ["skills", clickByLabel("Skills 管理")],
-    ["tutorial", clickByLabel("使用教程")],
+    ["skills", clickByLabel("Quản lý Skills")],
+    ["tutorial", clickByLabel("Hướng dẫn sử dụng")],
     ["profile", 'document.querySelector(".app-nav-foot .settings-nav-item")?.click()'],
   ];
   // 截图前确保窗口可见并屏蔽测试期间的桌面鼠标误触
@@ -1300,8 +1300,8 @@ async function captureAll(dir) {
       zcode: "ZCode",
       cursor: "Cursor",
       claude: "Claude",
-      workbuddy: "WorkBuddy 国际版",
-      "workbuddy-cn": "WorkBuddy 国内版",
+      workbuddy: "WorkBuddy bản quốc tế",
+      "workbuddy-cn": "WorkBuddy bản Trung Quốc",
       dsh: "DeepSeek",
     };
     if (labelMap[target]) {
@@ -1316,12 +1316,12 @@ async function captureAll(dir) {
         if (row) row.click();
         return !!row;
       })()`);
-      console.log("[installtest] 选中版本 " + process.env.HS_PROMPTTEST + " -> " + picked);
+      console.log("[installtest] Phiên bản đã chọn " + process.env.HS_PROMPTTEST + " -> " + picked);
       await wait(400);
     }
     await win.webContents.executeJavaScript(`(() => {
       const btns = [...document.querySelectorAll(".app-inline-actions .btn")];
-      const btn = ${process.env.HS_UNINSTALLTEST ? 'btns.find((b) => /卸载/.test(b.textContent))' : 'btns.find((b) => /安装/.test(b.textContent) && !/卸载|重启/.test(b.textContent))'};
+      const btn = ${process.env.HS_UNINSTALLTEST ? 'btns.find((b) => /Gỡ cài đặt/.test(b.textContent))' : 'btns.find((b) => /Cài đặt/.test(b.textContent) && !/Gỡ cài đặt|Khởi động lại/.test(b.textContent))'};
       if (btn) btn.click();
       return !!btn;
     })()`);
@@ -1338,28 +1338,28 @@ async function captureAll(dir) {
           picked: !!row,
         });
       })()`);
-      console.log("[choicetest] 弹框选项 " + info);
+      console.log("[choicetest] Tùy chọn hộp thoại " + info);
       const shot = await win.webContents.capturePage();
       fs.writeFileSync(path.join(dir, "v5-choice-dialog.png"), shot.toPNG());
       const confirmed = await win.webContents.executeJavaScript(`(() => {
         const ok = [...document.querySelectorAll(".overlay .app-inline-actions .btn")]
-          .find((b) => /^安装/.test(b.textContent.trim()));
+          .find((b) => /^Cài đặt/.test(b.textContent.trim()));
         if (ok) ok.click();
         return ok ? ok.textContent.trim() : false;
       })()`);
-      console.log("[choicetest] 确认 -> " + confirmed);
+      console.log("[choicetest] Xác nhận -> " + confirmed);
     }
     await wait(process.env.HS_WAIT_MS ? Number(process.env.HS_WAIT_MS) : 6000);
     const state = await win.webContents.executeJavaScript(`(() => {
       const statusEl = document.querySelector(".app-status-text");
       const badge = document.querySelector(".settings-card-heading-row .badge");
       const pre = document.querySelector(".app-pre");
-      const btn = [...document.querySelectorAll(".app-inline-actions .btn")].find((b) => /安装|执行中/.test(b.textContent));
+      const btn = [...document.querySelectorAll(".app-inline-actions .btn")].find((b) => /Cài đặt|Đang chạy/.test(b.textContent));
       return JSON.stringify({
-        status: statusEl ? statusEl.textContent.trim().slice(0, 200) : "(无)",
-        badge: badge ? badge.textContent.trim().slice(0, 80) : "(无)",
-        button: btn ? btn.textContent.trim() : "(无)",
-        log: pre ? pre.textContent.trim().slice(-800) : "(无日志)",
+        status: statusEl ? statusEl.textContent.trim().slice(0, 200) : "(không có)",
+        badge: badge ? badge.textContent.trim().slice(0, 80) : "(không có)",
+        button: btn ? btn.textContent.trim() : "(không có)",
+        log: pre ? pre.textContent.trim().slice(-800) : "(không có log)",
       });
     })()`);
     console.log("[installtest] " + target + " -> " + state);
@@ -1367,7 +1367,7 @@ async function captureAll(dir) {
     fs.writeFileSync(path.join(dir, target + (process.env.HS_UNINSTALLTEST ? "-after-uninstall.png" : "-after-install.png")), shotAfter.toPNG());
   }
 
-  // 开发用：HS_SKILLTEST=1 时点一次「保存」并断言全局提示出现（验收 Skills 保存反馈）
+  // 开发用：HS_SKILLTEST=1 时点一次「Lưu」并断言全局提示出现（验收 Skills Lưu反馈）
   if (process.env.HS_SKILLTEST) {
     await win.webContents.executeJavaScript(
       'document.querySelectorAll(".settings-nav-scroll .settings-nav-item")[6].click(), true',
@@ -1375,7 +1375,7 @@ async function captureAll(dir) {
     await wait(500);
     const clicked = await win.webContents.executeJavaScript(`(() => {
       const btns = [...document.querySelectorAll(".app-inline-actions .btn")];
-      const save = btns.find((b) => b.textContent.trim() === "保存");
+      const save = btns.find((b) => b.textContent.trim() === "Lưu");
       if (!save) return "NO_SAVE_BUTTON";
       save.click();
       return "CLICKED";
@@ -1384,7 +1384,7 @@ async function captureAll(dir) {
     const toast = await win.webContents.executeJavaScript(
       '(() => { const t = document.querySelector(".toast"); return t ? t.textContent.trim() : "NO_TOAST"; })()',
     );
-    console.log("[skilltest] 点击=" + clicked + " 提示=" + toast);
+    console.log("[skilltest] Nhấp=" + clicked + " gợi ý=" + toast);
     const img = await win.webContents.capturePage();
     fs.writeFileSync(path.join(dir, "skills-save-toast.png"), img.toPNG());
   }
@@ -1435,9 +1435,9 @@ function setupTray() {
     tray.setToolTip(APP_NAME);
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: "显示主界面", click: () => showWindow() },
+        { label: "Hiển thị giao diện chính", click: () => showWindow() },
         { type: "separator" },
-        { label: "退出", click: () => app.quit() },
+        { label: "Thoát", click: () => app.quit() },
       ]),
     );
     tray.on("click", () => showWindow());
@@ -1464,7 +1464,7 @@ if (!app.requestSingleInstanceLock()) {
   });
 
   app.on("window-all-closed", () => {
-    // 托盘常驻：关掉窗口不退出应用
+    // 托盘常驻：关掉窗口不Thoát应用
     if (!tray) app.quit();
   });
 
