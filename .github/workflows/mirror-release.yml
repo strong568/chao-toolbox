@@ -19,6 +19,18 @@ on:
         description: "Release tag to create in this repo"
         required: true
         default: "v4.6.4"
+      extra_asset:
+        description: "Optional extra upstream asset file name"
+        required: false
+        default: ""
+      extra_sha256:
+        description: "Expected SHA-256 of extra asset"
+        required: false
+        default: ""
+      extra_out_name:
+        description: "English name for extra asset"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -38,6 +50,12 @@ jobs:
             "https://github.com/zzz178493/chao-toolbox/releases/download/${TAG}/${ASSET}"
           echo "${EXPECTED}  upstream.zip" | sha256sum -c -
           ls -l upstream.zip
+          if [ -n "${{ inputs.extra_asset }}" ]; then
+            curl -fL --retry 3 -o "${{ inputs.extra_out_name }}" \
+              "https://github.com/zzz178493/chao-toolbox/releases/download/${TAG}/${{ inputs.extra_asset }}"
+            echo "${{ inputs.extra_sha256 }}  ${{ inputs.extra_out_name }}" | sha256sum -c -
+            ls -l "${{ inputs.extra_out_name }}"
+          fi
 
       - name: Rename outer file and top-level folder to English, repack
         env:
@@ -113,23 +131,25 @@ jobs:
           cat > release-notes.md <<EOF
           ## chao-toolbox ${TAG} (Windows portable)
 
-          Mirrored from upstream [zzz178493/chao-toolbox ${UP_TAG}](https://github.com/zzz178493/chao-toolbox/releases/tag/${UP_TAG}) with English file and folder names.
+          Kéo từ release gốc [zzz178493/chao-toolbox ${UP_TAG}](https://github.com/zzz178493/chao-toolbox/releases/tag/${UP_TAG}), đổi tên file và thư mục gốc sang tiếng Anh.
 
-          - File: \`${OUT_NAME}\` (renamed from \`${UP_ASSET}\`)
-          - After extracting, run: \`chao-toolbox-${UP_TAG}/portable/portable/chao.exe\`
-          - Size: \`${OUT_SIZE}\` bytes
+          - File: \`${OUT_NAME}\` (đổi từ \`${UP_ASSET}\`)
+          - Giải nén rồi chạy \`chao.exe\` trong thư mục \`portable\` bên trong \`chao-toolbox-${UP_TAG}\`.
+          - Kích thước: \`${OUT_SIZE}\` byte
           - SHA-256: \`${OUT_SHA256}\`
-          - Upstream asset SHA-256 (verified before repacking): \`${UP_SHA}\`
+          - SHA-256 file gốc (đã kiểm trước khi đóng gói lại): \`${UP_SHA}\`
 
-          Only the outer file name and the top-level folder inside the zip were renamed to English; the application files themselves are unchanged from upstream. Vietnamese UI translation lives in this repo's source (see README.vi.md) and is not included in this mirrored upstream binary.
+          Chỉ đổi tên file zip và thư mục gốc bên trong sang tiếng Anh; file chương trình giữ nguyên như bản gốc. Bản dịch giao diện tiếng Việt nằm ở mã nguồn repo này (xem README.vi.md), chưa nằm trong binary mirror này.
           EOF
+          FILES=("$OUT_NAME")
+          if [ -n "${{ inputs.extra_asset }}" ]; then FILES+=("${{ inputs.extra_out_name }}"); fi
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$OUT_NAME" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" --clobber
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
               --title "chao-toolbox ${TAG} (Windows portable, English filenames)" \
               --notes-file release-notes.md
           else
-            gh release create "$TAG" "$OUT_NAME" --repo "$GITHUB_REPOSITORY" \
+            gh release create "$TAG" "${FILES[@]}" --repo "$GITHUB_REPOSITORY" \
               --title "chao-toolbox ${TAG} (Windows portable, English filenames)" \
               --notes-file release-notes.md
           fi
