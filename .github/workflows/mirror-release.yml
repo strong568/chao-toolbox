@@ -1,0 +1,152 @@
+name: Mirror upstream release (English filenames)
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_tag:
+        description: "Upstream release tag"
+        required: true
+        default: "v4.6.4"
+      upstream_asset:
+        description: "Upstream asset file name"
+        required: true
+        default: "CHAO_PORTABLE_v4.6.4_full_win64.zip"
+      upstream_sha256:
+        description: "Expected SHA-256 of upstream asset"
+        required: true
+        default: "b9b868b91a6a9ebbd1926f4ebf7c74f9475affd406b7105ffc2b8ccb38dbeae3"
+      release_tag:
+        description: "Release tag to create in this repo"
+        required: true
+        default: "v4.6.4"
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download upstream asset and verify checksum
+        env:
+          TAG: ${{ inputs.upstream_tag }}
+          ASSET: ${{ inputs.upstream_asset }}
+          EXPECTED: ${{ inputs.upstream_sha256 }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o upstream.zip \
+            "https://github.com/zzz178493/chao-toolbox/releases/download/${TAG}/${ASSET}"
+          echo "${EXPECTED}  upstream.zip" | sha256sum -c -
+          ls -l upstream.zip
+
+      - name: Rename outer file and top-level folder to English, repack
+        env:
+          TAG: ${{ inputs.upstream_tag }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, zipfile, hashlib
+
+          tag = os.environ["TAG"]
+          out_name = f"chao-toolbox-{tag}-portable-win64.zip"
+          top_new = f"chao-toolbox-{tag}"
+
+          # Segment translations for any non-ASCII top-level names.
+          words = {
+              "工具箱": "toolbox", "便携版": "portable", "便携": "portable",
+              "使用说明": "instructions", "说明": "instructions",
+              "教程": "tutorial", "完整": "full", "原版": "original",
+              "国际版": "international", "国内版": "domestic",
+              "技能库": "skills", "技能": "skill", "模板": "template",
+              "提示词": "prompt", "安装": "install", "卸载": "uninstall",
+              "备份": "backup", "恢复": "restore", "配置": "config",
+              "文档": "docs", "资源": "resources", "插件": "plugin",
+          }
+
+          def english(segment: str) -> str:
+              s = segment
+              for zh, en in sorted(words.items(), key=lambda kv: -len(kv[0])):
+                  s = s.replace(zh, f"-{en}-")
+              s = re.sub(r"[^A-Za-z0-9._-]+", "-", s)
+              s = re.sub(r"-{2,}", "-", s).strip("-._ ")
+              return s
+
+          renamed = []
+          non_ascii_deep = 0
+          with zipfile.ZipFile("upstream.zip") as zin, \
+               zipfile.ZipFile(out_name, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zout:
+              for info in zin.infolist():
+                  name = info.filename.replace("\\", "/")
+                  parts = [p for p in name.split("/") if p not in ("", ".")]
+                  if not parts:
+                      continue
+                  is_dir = name.endswith("/")
+                  # Only rename the top-level component: internal paths may be
+                  # referenced by the app, so they are left byte-identical.
+                  if any(ord(c) > 127 for c in parts[0]):
+                      new_top = top_new if len(parts) > 1 or is_dir else (english(parts[0]) or top_new)
+                      new_parts = [new_top] + parts[1:]
+                      renamed.append((name, "/".join(new_parts)))
+                      parts = new_parts
+                  if any(ord(c) > 127 for c in "/".join(parts[1:])):
+                      non_ascii_deep += 1
+                  new_name = "/".join(parts) + ("/" if is_dir else "")
+                  data = b"" if is_dir else zin.read(info.filename)
+                  zi = zipfile.ZipInfo(new_name, date_time=info.date_time)
+                  zi.external_attr = info.external_attr
+                  zi.compress_type = zipfile.ZIP_DEFLATED
+                  zout.writestr(zi, data)
+
+          h = hashlib.sha256()
+          with open(out_name, "rb") as f:
+              for chunk in iter(lambda: f.read(1 << 20), b""):
+                  h.update(chunk)
+          size = os.path.getsize(out_name)
+          print(f"Output: {out_name} ({size} bytes)")
+          print(f"SHA-256: {h.hexdigest()}")
+          print(f"Renamed top-level entries: {len(renamed)}")
+          for old, new in renamed[:20]:
+              print(f"  {old} -> {new}")
+          print(f"Entries still containing non-ASCII below top level (kept, app-referenced): {non_ascii_deep}")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"OUT_NAME={out_name}\nOUT_SHA256={h.hexdigest()}\nOUT_SIZE={size}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(f"## Mirrored release {tag}\n\n")
+              f.write(f"- File: `{out_name}`\n- Size: `{size}` bytes\n- SHA-256: `{h.hexdigest()}`\n")
+              f.write(f"- Renamed top-level entries: {len(renamed)}\n")
+          PY
+          ls -l "$OUT_NAME"
+
+      - name: Publish release in this repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          UP_TAG: ${{ inputs.upstream_tag }}
+          UP_ASSET: ${{ inputs.upstream_asset }}
+          UP_SHA: ${{ inputs.upstream_sha256 }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<EOF
+          ## chao-toolbox ${TAG} (Windows portable)
+
+          Mirrored from upstream [zzz178493/chao-toolbox ${UP_TAG}](https://github.com/zzz178493/chao-toolbox/releases/tag/${UP_TAG}) with English file and folder names.
+
+          - File: \`${OUT_NAME}\` (renamed from \`${UP_ASSET}\`)
+          - After extracting, run: \`chao-toolbox-${UP_TAG}/portable/portable/chao.exe\`
+          - Size: \`${OUT_SIZE}\` bytes
+          - SHA-256: \`${OUT_SHA256}\`
+          - Upstream asset SHA-256 (verified before repacking): \`${UP_SHA}\`
+
+          Only the outer file name and the top-level folder inside the zip were renamed to English; the application files themselves are unchanged from upstream. Vietnamese UI translation lives in this repo's source (see README.vi.md) and is not included in this mirrored upstream binary.
+          EOF
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$OUT_NAME" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "chao-toolbox ${TAG} (Windows portable, English filenames)" \
+              --notes-file release-notes.md
+          else
+            gh release create "$TAG" "$OUT_NAME" --repo "$GITHUB_REPOSITORY" \
+              --title "chao-toolbox ${TAG} (Windows portable, English filenames)" \
+              --notes-file release-notes.md
+          fi
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY"
