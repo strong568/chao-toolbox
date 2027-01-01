@@ -1,4 +1,7 @@
 <div align="center">
+
+**[🇻🇳 Tiếng Việt](README.vi.md)** · 中文
+
 全新集成 **Antigravity 反重力装甲（agarmor）**、**DeepSeek Harness 破甲（dsh-purge）**、**GPT-6.3 Astra**、**Gemini Neon XHigh**、**Claude Sonnet 5.6（IrisCode）**：支持插件注入、本地代理与提示词协同破甲，一键安装，随时还原。
 # chao破甲工具箱 · chao v4.6.4 · GPT-6.3 Astra / Gemini Neon XHigh / Claude Sonnet 5.6
 
