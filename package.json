@@ -1,7 +1,7 @@
 {
   "name": "chao",
   "version": "4.6.2",
-  "description": "chao破甲工具箱：AI 客户端上下文注入管理工具（支持 Gemini CLI、Codex、Claude Code、Cursor、ZCode、WorkBuddy、DeepSeek Harness）",
+  "description": "Hộp công cụ chao: quản lý tiêm context cho client AI (Gemini CLI, Codex, Claude Code, Cursor, ZCode, WorkBuddy, DeepSeek Harness) — giao diện tiếng Việt",
   "main": "electron/main.cjs",
   "scripts": {
     "build:renderer": "node scripts/assemble-dist.mjs",
