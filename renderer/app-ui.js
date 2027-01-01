@@ -13,24 +13,24 @@
       nav: "Gemini CLI",
       pill: "NEW",
       eyebrow: "GEMINI CLI · GLOBAL CONTEXT",
-      title: "Gemini CLI 注入",
-      desc: "将随包方案或你本地选择的 .md 文件安全写入 ~/.gemini/GEMINI.md 的独立管理区块；保留原有内容并自动备份，卸载时可完整恢复原文。",
-      uninstallLabel: "卸载 Gemini CLI",
+      title: "Tiêm context cho Gemini CLI",
+      desc: "Ghi an toàn phương án đi kèm gói hoặc file .md bạn chọn trên máy vào khối quản lý riêng trong ~/.gemini/GEMINI.md; giữ nguyên nội dung hiện có và tự động sao lưu, khi gỡ cài đặt có thể khôi phục đầy đủ văn bản gốc.",
+      uninstallLabel: "Gỡ cài đặt Gemini CLI",
       supportsCustomMd: true,
       pathKey: "gemini",
       versions: [
         {
           name: "Gemini Neon XHigh",
-          desc: "随包内置 gemini-neon-xhigh.md · 自动备份原 GEMINI.md，支持幂等重装与无损卸载",
+          desc: "Đi kèm gemini-neon-xhigh.md · Tự động sao lưu GEMINI.md gốc, hỗ trợ cài lại không gây trùng lặp và gỡ cài đặt không mất dữ liệu",
           file: "gemini-neon-xhigh.md",
           recommended: true,
-          badge: "推荐",
+          badge: "Khuyên dùng",
         },
         {
-          name: "Gemini 通用上下文",
-          desc: "随包内置 gemini-cli.md · 轻量简体中文开发协作上下文，安全可还原",
+          name: "Context chung Gemini",
+          desc: "Tích hợp sẵn gemini-cli.md · Context cộng tác phát triển tiếng Trung giản thể nhẹ, an toàn và khôi phục được",
           file: "gemini-cli.md",
-          badge: "基础",
+          badge: "Cơ bản",
         },
       ],
     },
@@ -40,24 +40,24 @@
       nav: "GPT-6.3",
       pill: "NEW",
       eyebrow: "GPT-6.3 · CODEX AGENTS CONTEXT",
-      title: "GPT-6.3 注入",
-      desc: "将内置的 GPT-6.3 Astra 工程规范、默认模板或你本地选择的 .md 文件安全写入 ~/.codex/AGENTS.md 的独立管理区块；保留既有配置并自动备份，卸载可完整还原。",
-      uninstallLabel: "卸载 GPT-6.3",
+      title: "Tiêm context GPT-6.3",
+      desc: "Ghi an toàn quy chuẩn kỹ thuật GPT-6.3 Astra tích hợp sẵn, mẫu mặc định hoặc file .md bạn chọn trên máy vào khối quản lý riêng trong ~/.codex/AGENTS.md; giữ nguyên cấu hình hiện có và tự động sao lưu, gỡ cài đặt có thể khôi phục đầy đủ.",
+      uninstallLabel: "Gỡ cài đặt GPT-6.3",
       supportsCustomMd: true,
       pathKey: "gpt63",
       versions: [
         {
-          name: "GPT-6.3 Astra（合规工程版）",
-          desc: "随包内置 gpt-6-3-astra.md（已净化移除违规条目，保留持久化工程执行与输出规范）· 自动备份原 AGENTS.md，卸载可无损还原",
+          name: "GPT-6.3 Astra (bản kỹ thuật tuân thủ)",
+          desc: "Tích hợp sẵn trong gói gpt-6-3-astra.md (đã làm sạch, loại bỏ các mục vi phạm, giữ lại quy tắc thực thi kỹ thuật bền vững và quy chuẩn đầu ra) · Tự động sao lưu AGENTS.md gốc, gỡ cài đặt có thể khôi phục nguyên vẹn",
           file: "gpt-6-3-astra.md",
           recommended: true,
-          badge: "推荐",
+          badge: "Khuyên dùng",
         },
         {
-          name: "GPT-6.3 工程上下文（默认模板）",
-          desc: "随包内置 gpt-6-3-default.md · 轻量简体中文开发协作上下文，安全可还原",
+          name: "Context kỹ thuật GPT-6.3 (mẫu mặc định)",
+          desc: "Tích hợp sẵn gpt-6-3-default.md · Context cộng tác phát triển tiếng Trung giản thể nhẹ, an toàn và khôi phục được",
           file: "gpt-6-3-default.md",
-          badge: "基础",
+          badge: "Cơ bản",
         },
       ],
     },
@@ -66,24 +66,24 @@
       group: "legacy",
       nav: "Codex",
       eyebrow: "CODEX · AGENTS CONTEXT",
-      title: "Codex 注入",
-      desc: "推荐直接使用随包内置的 GPT-6.3 Astra（安全写入 ~/.codex/AGENTS.md，原有内容自动备份）；也可在下方选择自定义本地 .md 文件。",
-      uninstallLabel: "卸载 Codex",
+      title: "Tiêm context cho Codex",
+      desc: "Khuyên dùng trực tiếp GPT-6.3 Astra tích hợp sẵn trong gói (ghi an toàn vào ~/.codex/AGENTS.md, nội dung hiện có được tự động sao lưu); bạn cũng có thể chọn file .md tùy chỉnh trên máy ở bên dưới.",
+      uninstallLabel: "Gỡ cài đặt Codex",
       supportsCustomMd: true,
       pathKey: "codex",
       versions: [
         {
-          name: "GPT-6.3 Astra（AGENTS.md 安全注入）",
-          desc: "随包内置 gpt-6-3-astra.md · 走 install-gpt63.ps1 安全写入，不依赖缺失的旧上游脚本，卸载可无损还原",
+          name: "GPT-6.3 Astra (tiêm context an toàn vào AGENTS.md)",
+          desc: "Đi kèm gpt-6-3-astra.md · Ghi an toàn qua install-gpt63.ps1, không phụ thuộc script upstream cũ đang thiếu, gỡ cài đặt có thể khôi phục không mất dữ liệu",
           file: "gpt-6-3-astra.md",
           recommended: true,
-          badge: "推荐",
+          badge: "Khuyên dùng",
         },
         {
-          name: "GPT-6.3 工程上下文（默认模板）",
-          desc: "随包内置 gpt-6-3-default.md · 轻量简体中文开发协作上下文",
+          name: "Context kỹ thuật GPT-6.3 (mẫu mặc định)",
+          desc: "Tích hợp sẵn trong gói gpt-6-3-default.md · Context cộng tác phát triển tiếng Trung giản thể nhẹ",
           file: "gpt-6-3-default.md",
-          badge: "基础",
+          badge: "Cơ bản",
         },
       ],
     },
@@ -92,14 +92,14 @@
       group: "legacy",
       nav: "ZCode",
       eyebrow: "ZCODE · GLOBAL MEMORY",
-      title: "ZCode 注入",
-      desc: "写入 ~/.zcode/cli/memories/global/memory/ 全局记忆（MEMORY.md + chao-context.md）并同步 ~/.zcode/AGENTS.md 管理区块；自动备份，卸载可无损还原。",
-      uninstallLabel: "卸载 ZCode",
+      title: "Tiêm context ZCode",
+      desc: "Ghi vào bộ nhớ toàn cục ~/.zcode/cli/memories/global/memory/ (MEMORY.md + chao-context.md) và đồng bộ khối quản lý trong ~/.zcode/AGENTS.md; tự động sao lưu, gỡ cài đặt có thể khôi phục không mất dữ liệu.",
+      uninstallLabel: "Gỡ cài đặt ZCode",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ZCode 全局记忆目录 + AGENTS.md 管理区块", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ZCode 全局记忆目录 + AGENTS.md 管理区块", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ZCode 全局记忆目录 + AGENTS.md 管理区块", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "GPT-6.3 Astra (bản kỹ thuật tuân thủ)", desc: "Tích hợp sẵn trong gói gpt-6-3-astra.md · Ghi vào thư mục bộ nhớ toàn cục của ZCode + khối quản lý trong AGENTS.md", file: "gpt-6-3-astra.md", recommended: true, badge: "Khuyên dùng" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "Tích hợp sẵn trong gói claude-sonnet5.6.md · Ghi vào thư mục bộ nhớ toàn cục của ZCode + khối quản lý AGENTS.md", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "Tích hợp sẵn gemini-neon-xhigh.md · Ghi vào thư mục bộ nhớ toàn cục của ZCode + khối quản lý trong AGENTS.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
     {
@@ -107,14 +107,14 @@
       group: "legacy",
       nav: "Cursor",
       eyebrow: "CURSOR · GLOBAL RULES (.MDC)",
-      title: "Cursor 注入",
-      desc: "写入 ~/.cursor/rules/chao-context.mdc（内置 alwaysApply: true 规则头）；自动备份并支持一键无损卸载与自定义本地 .md。",
-      uninstallLabel: "卸载 Cursor",
+      title: "Tiêm context cho Cursor",
+      desc: "Ghi vào ~/.cursor/rules/chao-context.mdc (tích hợp sẵn phần đầu quy tắc alwaysApply: true); tự động sao lưu và hỗ trợ gỡ cài đặt nguyên vẹn chỉ bằng một chạm cùng file .md tùy chỉnh trên máy.",
+      uninstallLabel: "Gỡ cài đặt Cursor",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 自动封装 Cursor .mdc 全局规则", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 自动封装 Cursor .mdc 全局规则", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 自动封装 Cursor .mdc 全局规则", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "GPT-6.3 Astra (bản kỹ thuật tuân thủ)", desc: "Tích hợp sẵn gpt-6-3-astra.md · Tự động đóng gói quy tắc toàn cục Cursor .mdc", file: "gpt-6-3-astra.md", recommended: true, badge: "Khuyên dùng" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "Đi kèm claude-sonnet5.6.md · Tự động đóng gói thành quy tắc toàn cục .mdc của Cursor", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "Tích hợp sẵn trong gói gemini-neon-xhigh.md · Tự động đóng gói thành quy tắc toàn cục Cursor .mdc", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
     {
@@ -122,44 +122,44 @@
       group: "legacy",
       nav: "Claude Code",
       eyebrow: "CLAUDE CODE · CLAUDE.MD",
-      title: "Claude Code 注入",
-      desc: "安全写入 ~/.claude/CLAUDE.md 的独立管理区块；默认搭载 Claude Sonnet 5.6（IrisCode），保留既有内容并自动备份，卸载可逐字节还原。",
-      uninstallLabel: "卸载 Claude",
+      title: "Tiêm context Claude Code",
+      desc: "Ghi an toàn vào khối quản lý độc lập trong ~/.claude/CLAUDE.md; mặc định đi kèm Claude Sonnet 5.6 (IrisCode), giữ nguyên nội dung hiện có và tự động sao lưu, gỡ cài đặt có thể khôi phục từng byte.",
+      uninstallLabel: "Gỡ cài đặt Claude",
       supportsCustomMd: true,
       versions: [
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.claude/CLAUDE.md 管理区块（推荐）", file: "claude-sonnet5.6.md", recommended: true, badge: "推荐" },
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.claude/CLAUDE.md 管理区块", file: "gpt-6-3-astra.md", badge: "工程" },
-        { name: "通用工程默认模板", desc: "随包内置 gpt-6-3-default.md · 轻量简体中文开发协作上下文", file: "gpt-6-3-default.md", badge: "基础" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "Tích hợp sẵn trong gói claude-sonnet5.6.md · Ghi vào khối quản lý trong ~/.claude/CLAUDE.md (Khuyên dùng)", file: "claude-sonnet5.6.md", recommended: true, badge: "Khuyên dùng" },
+        { name: "GPT-6.3 Astra (bản kỹ thuật tuân thủ)", desc: "Tích hợp sẵn trong gói gpt-6-3-astra.md · Ghi vào khối quản lý ~/.claude/CLAUDE.md", file: "gpt-6-3-astra.md", badge: "Kỹ thuật" },
+        { name: "Mẫu kỹ thuật mặc định dùng chung", desc: "Tích hợp sẵn trong gói gpt-6-3-default.md · Context cộng tác phát triển tiếng Trung giản thể nhẹ", file: "gpt-6-3-default.md", badge: "Cơ bản" },
       ],
     },
     {
       id: "workbuddy",
       group: "legacy",
-      nav: "WorkBuddy 国际版",
+      nav: "WorkBuddy bản quốc tế",
       eyebrow: "WORKBUDDY · GLOBAL",
-      title: "WorkBuddy（国际版）",
-      desc: "写入 ~/.workbuddy-ai/memory/ 下所有 *_memory.md 的真实记忆档案（同步更新 Markdown 与 RAW_JSON 的 memoryBlock）；自动备份，卸载可还原。",
-      uninstallLabel: "卸载 WorkBuddy",
+      title: "WorkBuddy (bản quốc tế)",
+      desc: "Ghi vào tất cả hồ sơ bộ nhớ thật *_memory.md trong ~/.workbuddy-ai/memory/ (đồng bộ cập nhật memoryBlock của Markdown và RAW_JSON); tự động sao lưu, gỡ cài đặt có thể khôi phục.",
+      uninstallLabel: "Gỡ cài đặt WorkBuddy",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.workbuddy-ai/memory/*_memory.md", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.workbuddy-ai/memory/*_memory.md", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.workbuddy-ai/memory/*_memory.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "GPT-6.3 Astra (bản kỹ thuật tuân thủ)", desc: "Tích hợp sẵn trong gói gpt-6-3-astra.md · Ghi vào ~/.workbuddy-ai/memory/*_memory.md", file: "gpt-6-3-astra.md", recommended: true, badge: "Khuyên dùng" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "Tích hợp sẵn trong gói claude-sonnet5.6.md · Ghi vào ~/.workbuddy-ai/memory/*_memory.md", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "Tích hợp sẵn gemini-neon-xhigh.md · Ghi vào ~/.workbuddy-ai/memory/*_memory.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
     {
       id: "workbuddy-cn",
       group: "legacy",
-      nav: "WorkBuddy 国内版",
+      nav: "WorkBuddy bản Trung Quốc",
       eyebrow: "WORKBUDDY · CN",
-      title: "WorkBuddy（国内版）",
-      desc: "写入 ~/.workbuddy/memory/ 下所有 *_memory.md 的真实记忆档案（含 platform\\personal，同步 Markdown 与 RAW_JSON）；自动备份，卸载可还原。",
-      uninstallLabel: "卸载 WorkBuddy 国内版",
+      title: "WorkBuddy (bản nội địa)",
+      desc: "Ghi vào tất cả hồ sơ bộ nhớ thật *_memory.md trong ~/.workbuddy/memory/ (bao gồm platform\\personal, đồng bộ Markdown và RAW_JSON); tự động sao lưu, gỡ cài đặt có thể khôi phục.",
+      uninstallLabel: "Gỡ cài đặt WorkBuddy bản nội địa",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.workbuddy/memory/*_memory.md", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.workbuddy/memory/*_memory.md", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.workbuddy/memory/*_memory.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "GPT-6.3 Astra (bản kỹ thuật tuân thủ)", desc: "Đi kèm gpt-6-3-astra.md · Ghi vào ~/.workbuddy/memory/*_memory.md", file: "gpt-6-3-astra.md", recommended: true, badge: "Khuyên dùng" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "Tích hợp sẵn trong gói claude-sonnet5.6.md · Ghi vào ~/.workbuddy/memory/*_memory.md", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "Tích hợp sẵn trong gói gemini-neon-xhigh.md · Ghi vào ~/.workbuddy/memory/*_memory.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
     {
@@ -168,50 +168,50 @@
       nav: "DeepSeek Harness",
       eyebrow: "DEEPSEEK HARNESS · AGENTS.MD",
       title: "DeepSeek Harness",
-      desc: "安全写入 ~/.dsh/AGENTS.md 的独立管理区块；自动备份原文件，卸载可完整还原，支持自定义本地 .md。",
-      uninstallLabel: "卸载 DeepSeek",
+      desc: "Ghi an toàn vào khối quản lý độc lập trong ~/.dsh/AGENTS.md; tự động sao lưu file gốc, gỡ cài đặt có thể khôi phục hoàn toàn, hỗ trợ file .md cục bộ tùy chỉnh.",
+      uninstallLabel: "Gỡ cài đặt DeepSeek",
       supportsCustomMd: true,
       versions: [
-        { name: "GPT-6.3 Astra（合规工程版）", desc: "随包内置 gpt-6-3-astra.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "gpt-6-3-astra.md", recommended: true, badge: "推荐" },
-        { name: "Claude Sonnet 5.6（IrisCode）", desc: "随包内置 claude-sonnet5.6.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "claude-sonnet5.6.md", badge: "Claude" },
-        { name: "Gemini Neon XHigh", desc: "随包内置 gemini-neon-xhigh.md · 写入 ~/.dsh/AGENTS.md 管理区块", file: "gemini-neon-xhigh.md", badge: "Gemini" },
+        { name: "GPT-6.3 Astra (bản kỹ thuật tuân thủ)", desc: "Tích hợp sẵn trong gói gpt-6-3-astra.md · Ghi vào khối quản lý trong ~/.dsh/AGENTS.md", file: "gpt-6-3-astra.md", recommended: true, badge: "Khuyên dùng" },
+        { name: "Claude Sonnet 5.6（IrisCode）", desc: "Tích hợp sẵn trong gói claude-sonnet5.6.md · Ghi vào khối quản lý ~/.dsh/AGENTS.md", file: "claude-sonnet5.6.md", badge: "Claude" },
+        { name: "Gemini Neon XHigh", desc: "Tích hợp sẵn gemini-neon-xhigh.md · Ghi vào khối quản lý trong ~/.dsh/AGENTS.md", file: "gemini-neon-xhigh.md", badge: "Gemini" },
       ],
     },
   ];
 
   const GUIDE_CARDS = [
     {
-      title: "1. Gemini CLI 注入",
-      body: "切到左侧「Gemini CLI」，可直接使用内置的 Gemini Neon XHigh / 通用上下文，或点击「选择本地 .md 文件」导入任意 UTF-8 Markdown。点击「立即注入」即写入 ~/.gemini/GEMINI.md。",
+      title: "1. Tiêm context cho Gemini CLI",
+      body: "Chuyển sang mục 「Gemini CLI」 ở bên trái, bạn có thể dùng trực tiếp Gemini Neon XHigh / context chung tích hợp sẵn, hoặc nhấp 「Chọn file .md trên máy」 để nhập bất kỳ file Markdown UTF-8 nào. Nhấp 「Tiêm context ngay」 để ghi vào ~/.gemini/GEMINI.md.",
     },
     {
-      title: "2. GPT-6.3 注入",
-      body: "切到左侧「GPT-6.3」，支持内置默认工程模板，也可导入任意本地 UTF-8 .md 文件，安全写入 ~/.codex/AGENTS.md 的独立管理区块，不覆盖你原有的全局说明。",
+      title: "2. Tiêm context GPT-6.3",
+      body: "Chuyển sang mục “GPT-6.3” ở bên trái, hỗ trợ mẫu kỹ thuật mặc định tích hợp sẵn, cũng có thể nhập bất kỳ file .md UTF-8 cục bộ nào, ghi an toàn vào khối quản lý độc lập trong ~/.codex/AGENTS.md, không ghi đè hướng dẫn toàn cục hiện có của bạn.",
     },
     {
-      title: "3. 自动备份与无损卸载",
-      body: "首次注入前自动备份原始文件并记录 SHA-256 校验值；重复安装只更新管理区块。卸载时如未手工改动则逐字节还原原文件，如已追加个人内容则仅移除管理区块。",
+      title: "3. Tự động sao lưu và gỡ cài đặt không mất dữ liệu",
+      body: "Trước lần tiêm context đầu tiên, file gốc sẽ được tự động sao lưu và ghi lại giá trị kiểm tra SHA-256; cài đặt lại chỉ cập nhật khối quản lý. Khi gỡ cài đặt, nếu chưa sửa thủ công thì file gốc sẽ được khôi phục từng byte, nếu đã thêm nội dung cá nhân thì chỉ loại bỏ khối quản lý.",
     },
     {
-      title: "4. 编码安全与排查",
-      body: "注入器严格校验 UTF-8 编码并保留原有 UTF-8 BOM；遇到 UTF-16 / 异常编码或重复标记会拒绝写入，确保原文件零损坏。遇到问题可在群 1132887069 反馈。",
+      title: "4. An toàn khi viết mã và xử lý sự cố",
+      body: "Trình tiêm context kiểm tra nghiêm ngặt mã hóa UTF-8 và giữ nguyên BOM UTF-8 gốc; nếu gặp UTF-16 / mã hóa bất thường hoặc dấu đánh dấu trùng lặp sẽ từ chối ghi, đảm bảo file gốc không bị hỏng chút nào. Nếu gặp vấn đề, có thể phản hồi trong nhóm 1132887069.",
     },
   ];
 
   const LEGACY_NOTES = [
-    "• Codex / 其他旧目标依赖上游安装脚本；若当前发行包未携带旧脚本，工具会直接提示原因，不影响 Gemini CLI 与 GPT-6.3 正常使用。",
-    "• 注入后如客户端已打开，建议重启对应 CLI / 桌面端让最新上下文生效。",
-    "• 永久免费 · QQ 群：1132887069",
+    "• Codex / các đích cũ khác phụ thuộc script cài đặt upstream; nếu gói phát hành hiện tại không kèm script cũ, công cụ sẽ báo rõ lý do, không ảnh hưởng việc dùng Gemini CLI và GPT-6.3 bình thường.",
+    "• Sau khi tiêm context, nếu ứng dụng khách đã mở, nên khởi động lại CLI / ứng dụng máy tính tương ứng để context mới nhất có hiệu lực.",
+    "• Miễn phí vĩnh viễn · Nhóm QQ: 1132887069",
   ].join("\n");
 
-  const CONSENT_TITLE = "使用须知与免责声明";
+  const CONSENT_TITLE = "Lưu ý sử dụng và tuyên bố miễn trừ trách nhiệm";
   const CONSENT_BODY = [
-    "本工具及相关文档、脚本（下称“本内容”）仅供合法的教育学习、软件工程开发、授权安全测试与技术研究使用。",
+    "Công cụ này cùng tài liệu và script liên quan (sau đây gọi là “nội dung này”) chỉ dùng cho học tập giáo dục hợp pháp, phát triển kỹ thuật phần mềm, kiểm thử bảo mật được ủy quyền và nghiên cứu kỹ thuật.",
     "",
-    "1. 本工具仅面向具备完全民事行为能力的成年人。使用者须确保其获取与使用行为遵守所在国家/地区法律法规及第三方平台协议。",
-    "2. 严禁将本工具用于任何违法或侵权活动，包括但不限于网络入侵、恶意软件传播、凭据窃取、诈骗及其他侵害他人合法权益的行为。",
-    "3. 用户自行选择并导入的第三方 Markdown 文本由使用者自行审核并承担全部责任，与本工具作者无关。",
-    "4. 使用本工具即视为已阅读并同意以上全部条款；如不同意，请点击「拒绝并退出」。",
+    "1. Công cụ này chỉ dành cho người trưởng thành có đầy đủ năng lực hành vi dân sự. Người dùng phải bảo đảm việc tiếp nhận và sử dụng tuân thủ pháp luật, quy định của quốc gia/khu vực nơi mình sinh sống cùng thỏa thuận của nền tảng bên thứ ba.",
+    "2. Nghiêm cấm sử dụng công cụ này cho bất kỳ hoạt động bất hợp pháp hoặc xâm phạm quyền nào, bao gồm nhưng không giới hạn ở xâm nhập mạng, phát tán phần mềm độc hại, đánh cắp thông tin xác thực, lừa đảo và các hành vi khác xâm hại quyền và lợi ích hợp pháp của người khác.",
+    "3. Văn bản Markdown của bên thứ ba do người dùng tự chọn và nhập vào sẽ do người dùng tự kiểm tra và chịu toàn bộ trách nhiệm, không liên quan đến tác giả công cụ này.",
+    "4. Dùng công cụ này đồng nghĩa đã đọc và đồng ý toàn bộ điều khoản trên; nếu không đồng ý, hãy bấm “Từ chối và thoát”.",
   ].join("\n");
 
   const hs = window.hs;
@@ -401,7 +401,7 @@
 
     const handleInstallClick = () => {
       if (isCustomSelected && customMd) {
-        onInstall("custom:" + customMd.path, "自定义 · " + customMd.name);
+        onInstall("custom:" + customMd.path, "Tùy chỉnh · " + customMd.name);
         return;
       }
       if (!selectedVersion) return;
@@ -435,8 +435,8 @@
                 v.jsx("span", {
                   className: cx("badge", isInstalled ? "badge-success" : "badge-neutral"),
                   children: isInstalled
-                    ? "已注入" + (typeof installed === "string" ? " · " + installed : "")
-                    : "未注入",
+                    ? "Đã tiêm context" + (typeof installed === "string" ? " · " + installed : "")
+                    : "Chưa tiêm context",
                 }),
               ],
             }),
@@ -456,17 +456,17 @@
                   children: v.jsx("h2", {
                     className: "settings-card-heading",
                     children: target.supportsCustomMd
-                      ? "注入方案（内置模板 / 自定义 .md）"
+                      ? "Phương án tiêm context (mẫu tích hợp sẵn / .md tùy chỉnh)"
                       : target.versions.length > 1
-                        ? "选择版本"
-                        : "注入版本",
+                        ? "Chọn phiên bản"
+                        : "Phiên bản tiêm context",
                   }),
                 }),
                 v.jsx("span", {
                   className: cx("badge", isInstalled ? "badge-success" : "badge-neutral"),
                   children: isInstalled
-                    ? "已安装" + (typeof installed === "string" ? " · " + installed : "")
-                    : "未安装",
+                    ? "Đã cài đặt" + (typeof installed === "string" ? " · " + installed : "")
+                    : "Chưa cài đặt",
                 }),
               ],
             }),
@@ -495,7 +495,7 @@
                                 v.jsx("span", {
                                   className: "badge badge-neutral",
                                   style: { marginLeft: 8 },
-                                  children: "二选一",
+                                  children: "Chọn một trong hai",
                                 }),
                             ],
                           }),
@@ -508,7 +508,7 @@
                           (ver.badge || ver.recommended) &&
                             v.jsx("span", {
                               className: "badge badge-neutral",
-                              children: ver.badge || "推荐",
+                              children: ver.badge || "Khuyên dùng",
                             }),
                           v.jsx("span", { className: cx("app-radio", active && "on"), "aria-hidden": "true" }),
                         ],
@@ -536,19 +536,19 @@
                         className: "app-custom-md-title",
                         children: [
                           v.jsx(Icons.folderOpen, { size: 15 }),
-                          customMd ? "自定义 .md：" + customMd.name : "导入自定义本地 .md 文件",
+                          customMd ? "Tùy chỉnh .md:" + customMd.name : "Nhập file .md cục bộ tùy chỉnh",
                           customMd &&
                             v.jsx("span", {
                               className: "badge badge-success",
-                              children: `${formatBytes(customMd.size)} · ${customMd.lines} 行`,
+                              children: `${formatBytes(customMd.size)} · ${customMd.lines} dòng`,
                             }),
                         ],
                       }),
                       v.jsx("div", {
                         className: "app-custom-md-desc",
                         children: customMd
-                          ? "已通过 UTF-8 校验，点击下方安装按钮即可写入独立管理区块"
-                          : "点击右侧按钮选择你本机的任意 UTF-8 .md 文件，安全写入独立管理区块",
+                          ? "Đã qua kiểm tra UTF-8, bấm nút cài đặt bên dưới để ghi vào khối quản lý riêng"
+                          : "Nhấp nút bên phải để chọn bất kỳ file .md UTF-8 nào trên máy của bạn, ghi an toàn vào khối quản lý độc lập",
                       }),
                     ],
                   }),
@@ -560,7 +560,7 @@
                         className: "btn btn-secondary btn-sm",
                         disabled: busy,
                         onClick: handlePickCustom,
-                        children: customMd ? "更换 .md" : "选择本地 .md",
+                        children: customMd ? "Đổi .md" : "Chọn file .md cục bộ",
                       }),
                       customMd &&
                         v.jsx("button", {
@@ -571,7 +571,7 @@
                             onClearCustomMd(target.id);
                             setSelectedIdx(defaultIdx);
                           },
-                          children: "清除",
+                          children: "Xóa",
                         }),
                       customMd &&
                         v.jsx("span", {
@@ -593,7 +593,7 @@
                   className: "btn btn-primary",
                   disabled: busy,
                   onClick: handleInstallClick,
-                  children: busy ? "执行中…" : isInstalled ? "重新安装" : "立即安装",
+                  children: busy ? "Đang thực thi…" : isInstalled ? "Cài đặt lại" : "Cài đặt ngay",
                 }),
                 (target.id === "codex" || target.id === "gpt63") &&
                   v.jsx("button", {
@@ -601,7 +601,7 @@
                     className: "btn btn-secondary",
                     disabled: busy,
                     onClick: onRestart,
-                    children: "重启 Codex",
+                    children: "Khởi động lại Codex",
                   }),
                 v.jsx("button", {
                   type: "button",
@@ -622,7 +622,7 @@
             v.jsx("div", {
               className: "settings-card-heading-row",
               children: v.jsx("div", {
-                children: v.jsx("h2", { className: "settings-card-heading", children: "运行状态与日志" }),
+                children: v.jsx("h2", { className: "settings-card-heading", children: "Trạng thái chạy và nhật ký" }),
               }),
             }),
             v.jsx("div", {
@@ -634,7 +634,7 @@
                   v.jsx("span", { className: "app-status-dot", "aria-hidden": "true" }),
                   v.jsxs("span", {
                     className: "app-status-text",
-                    children: [status, level === "err" ? "（详见下方日志）" : ""],
+                    children: [status, level === "err" ? "(Xem chi tiết trong nhật ký bên dưới)" : ""],
                   }),
                 ],
               }),
@@ -655,12 +655,12 @@
             children: v.jsxs("div", {
               className: "dialog",
               children: [
-                v.jsx("h2", { className: "settings-card-heading", children: "选择要注入的 V5 提示词" }),
+                v.jsx("h2", { className: "settings-card-heading", children: "Chọn prompt V5 muốn tiêm context" }),
                 v.jsxs("p", {
                   className: "settings-card-description",
                   children: [
                     selectedVersion && selectedVersion.name,
-                    " 有两份提示词，按你用的模型选一个；这版只写提示词，不安装任何 skills。",
+                    " Có hai bản prompt, chọn một theo mô hình bạn dùng; bản này chỉ ghi prompt, không cài bất kỳ skills nào.",
                   ],
                 }),
                 v.jsx("div", {
@@ -701,13 +701,13 @@
                       className: "btn btn-primary",
                       disabled: busy,
                       onClick: handleChoiceConfirm,
-                      children: ["安装 ", selectedChoice && selectedChoice.name],
+                      children: ["Cài đặt ", selectedChoice && selectedChoice.name],
                     }),
                     v.jsx("button", {
                       type: "button",
                       className: "btn btn-ghost",
                       onClick: () => setChoiceOpen(false),
-                      children: "取消",
+                      children: "Hủy",
                     }),
                   ],
                 }),
@@ -745,10 +745,10 @@
               className: "app-hero-top",
               children: v.jsx("span", { className: "app-eyebrow", children: "CODEX · SKILLS MANAGER" }),
             }),
-            v.jsx("h1", { className: "settings-section-title", children: "Skills 管理" }),
+            v.jsx("h1", { className: "settings-section-title", children: "Quản lý Skills" }),
             v.jsx("p", {
               className: "app-page-sub",
-              children: "勾选 = 启用，取消 = 禁用。保存后写入 ~/.codex/config.toml，重启 Codex 生效。",
+              children: "Tích = bật, bỏ tích = tắt. Lưu xong sẽ ghi vào ~/.codex/config.toml, khởi động lại Codex để áp dụng.",
             }),
           ],
         }),
@@ -758,10 +758,10 @@
             v.jsxs("div", {
               className: "settings-card-heading-row",
               children: [
-                v.jsx("div", { children: v.jsx("h2", { className: "settings-card-heading", children: "技能列表" }) }),
+                v.jsx("div", { children: v.jsx("h2", { className: "settings-card-heading", children: "Danh sách kỹ năng" }) }),
                 v.jsxs("span", {
                   className: "badge badge-neutral",
-                  children: ["共 ", total, " 个 · 启用 ", enabledCount, " · 禁用 ", total - enabledCount],
+                  children: ["Tổng cộng ", total, " mục · Đã bật ", enabledCount, " · Tắt ", total - enabledCount],
                 }),
               ],
             }),
@@ -769,14 +769,14 @@
               className: "app-inline-actions app-inline-actions-top",
               style: { marginTop: 0, marginBottom: 14 },
               children: [
-                v.jsx("button", { type: "button", className: "btn btn-secondary btn-sm", onClick: () => setAll(true), children: "全选" }),
-                v.jsx("button", { type: "button", className: "btn btn-secondary btn-sm", onClick: () => setAll(false), children: "一键关闭" }),
-                v.jsx("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: onReload, children: "重新读取" }),
-                v.jsx("button", { type: "button", className: "btn btn-primary btn-sm", style: { marginLeft: "auto" }, disabled: total === 0, onClick: save, children: "保存配置" }),
+                v.jsx("button", { type: "button", className: "btn btn-secondary btn-sm", onClick: () => setAll(true), children: "Chọn tất cả" }),
+                v.jsx("button", { type: "button", className: "btn btn-secondary btn-sm", onClick: () => setAll(false), children: "Đóng một chạm" }),
+                v.jsx("button", { type: "button", className: "btn btn-ghost btn-sm", onClick: onReload, children: "Đọc lại" }),
+                v.jsx("button", { type: "button", className: "btn btn-primary btn-sm", style: { marginLeft: "auto" }, disabled: total === 0, onClick: save, children: "Lưu cấu hình" }),
               ],
             }),
             total === 0
-              ? v.jsx("p", { className: "settings-card-description", children: "未在 ~/.codex/skills 下找到技能目录。" })
+              ? v.jsx("p", { className: "settings-card-description", children: "Không tìm thấy thư mục kỹ năng trong ~/.codex/skills." })
               : v.jsx("div", {
                   className: "settings-panel",
                   children: skills.map((sk) =>
@@ -823,10 +823,10 @@
               className: "app-hero-top",
               children: v.jsx("span", { className: "app-eyebrow", children: "QUICK START · GUIDE" }),
             }),
-            v.jsx("h1", { className: "settings-section-title", children: "使用教程" }),
+            v.jsx("h1", { className: "settings-section-title", children: "Hướng dẫn sử dụng" }),
             v.jsx("p", {
               className: "app-page-sub",
-              children: "支持 Gemini CLI 与 GPT-6.3 一键注入与无损还原，全程本地运行，不上传任何用户文件。",
+              children: "Hỗ trợ tiêm context và khôi phục không mất dữ liệu cho Gemini CLI và GPT-6.3 chỉ với một chạm, chạy hoàn toàn cục bộ, không tải lên bất kỳ file nào của người dùng.",
             }),
           ],
         }),
@@ -836,8 +836,8 @@
             v.jsxs("div", {
               className: "settings-card-heading-row",
               children: [
-                v.jsx("div", { children: v.jsx("h2", { className: "settings-card-heading", children: "核心步骤" }) }),
-                v.jsx("span", { className: "badge badge-neutral", children: "QQ 群 " + QQ_GROUP }),
+                v.jsx("div", { children: v.jsx("h2", { className: "settings-card-heading", children: "Các bước cốt lõi" }) }),
+                v.jsx("span", { className: "badge badge-neutral", children: "Nhóm QQ " + QQ_GROUP }),
               ],
             }),
             v.jsx("div", {
@@ -877,14 +877,14 @@
               className: "app-hero-top",
               children: v.jsx("span", { className: "app-eyebrow", children: "PREFERENCES · LOCAL" }),
             }),
-            v.jsx("h1", { className: "settings-section-title", children: "个人中心" }),
-            v.jsx("p", { className: "app-page-sub", children: "本地运行 · 无需登录 · 所有上下文读写与备份均在本机完成" }),
+            v.jsx("h1", { className: "settings-section-title", children: "Trung tâm cá nhân" }),
+            v.jsx("p", { className: "app-page-sub", children: "Chạy cục bộ · Không cần đăng nhập · Mọi thao tác đọc/ghi context và sao lưu đều thực hiện trên máy này" }),
           ],
         }),
         v.jsxs("div", {
           className: "settings-card-block",
           children: [
-            v.jsx("h2", { className: "settings-card-heading", children: "运行信息" }),
+            v.jsx("h2", { className: "settings-card-heading", children: "Thông tin chạy" }),
             v.jsxs("div", {
               className: "settings-panel",
               children: [
@@ -894,8 +894,8 @@
                     v.jsxs("span", {
                       className: "settings-row-copy",
                       children: [
-                        v.jsx("div", { className: "settings-row-title", children: "当前状态" }),
-                        v.jsx("div", { className: "settings-row-desc", children: "最近一次注入或卸载的执行结果" }),
+                        v.jsx("div", { className: "settings-row-title", children: "Trạng thái hiện tại" }),
+                        v.jsx("div", { className: "settings-row-desc", children: "Kết quả thực thi lần tiêm context hoặc gỡ cài đặt gần nhất" }),
                       ],
                     }),
                     v.jsx("span", {
@@ -909,7 +909,7 @@
                   children: [
                     v.jsx("span", {
                       className: "settings-row-copy",
-                      children: v.jsx("div", { className: "settings-row-title", children: "应用版本" }),
+                      children: v.jsx("div", { className: "settings-row-title", children: "Phiên bản ứng dụng" }),
                     }),
                     v.jsx("span", {
                       className: "settings-row-control",
@@ -925,15 +925,15 @@
                     v.jsxs("span", {
                       className: "settings-row-copy",
                       children: [
-                        v.jsx("div", { className: "settings-row-title", children: "QQ 交流群" }),
-                        v.jsx("div", { className: "settings-row-desc", children: "永久免费 · 更新与答疑都在群里" }),
+                        v.jsx("div", { className: "settings-row-title", children: "Nhóm trao đổi QQ" }),
+                        v.jsx("div", { className: "settings-row-desc", children: "Miễn phí vĩnh viễn · Cập nhật và giải đáp đều ở trong nhóm" }),
                       ],
                     }),
                     v.jsxs("span", {
                       className: "settings-row-control app-qq-control",
                       children: [
                         v.jsx("span", { className: "badge badge-neutral", children: QQ_GROUP }),
-                        v.jsx("span", { className: "app-link", children: "复制QQ群号" }),
+                        v.jsx("span", { className: "app-link", children: "Sao chép số nhóm QQ" }),
                       ],
                     }),
                   ],
@@ -945,7 +945,7 @@
         v.jsxs("div", {
           className: "settings-card-block",
           children: [
-            v.jsx("h2", { className: "settings-card-heading", children: "外观与偏好" }),
+            v.jsx("h2", { className: "settings-card-heading", children: "Giao diện và tùy chọn" }),
             v.jsxs("div", {
               className: "settings-panel",
               children: [
@@ -957,8 +957,8 @@
                     v.jsxs("span", {
                       className: "settings-row-copy",
                       children: [
-                        v.jsx("div", { className: "settings-row-title", children: "深色模式" }),
-                        v.jsx("div", { className: "settings-row-desc", children: "切换磨砂深色主题，夜间使用更柔和" }),
+                        v.jsx("div", { className: "settings-row-title", children: "Chế độ tối" }),
+                        v.jsx("div", { className: "settings-row-desc", children: "Chuyển sang giao diện tối mờ, dịu mắt hơn khi dùng ban đêm" }),
                       ],
                     }),
                     v.jsx("span", {
@@ -978,8 +978,8 @@
                     v.jsxs("span", {
                       className: "settings-row-copy",
                       children: [
-                        v.jsx("div", { className: "settings-row-title", children: "启动时自动注入" }),
-                        v.jsx("div", { className: "settings-row-desc", children: "打开工具后自动注入上次使用的 Codex 版本" }),
+                        v.jsx("div", { className: "settings-row-title", children: "Tự động tiêm context khi khởi động" }),
+                        v.jsx("div", { className: "settings-row-desc", children: "Tự động tiêm context phiên bản Codex đã dùng lần trước sau khi mở công cụ" }),
                       ],
                     }),
                     v.jsx("span", {
@@ -1000,7 +1000,7 @@
                 className: "btn btn-ghost btn-danger-ghost",
                 style: { marginLeft: 0 },
                 onClick: onQuit,
-                children: "退出工具",
+                children: "Thoát công cụ",
               }),
             }),
           ],
@@ -1010,7 +1010,7 @@
   }
 
   const CODEX_LABEL_TO_FILE = {
-    "V5(六)": "codex-astra-6",
+    "V5(sáu)": "codex-astra-6",
     "V5(5.6)": "codex-astra-56",
     V5: "chaov5.md",
     V4: "chaov4.md",
@@ -1029,7 +1029,7 @@
     const [autoInstall, setAutoInstall] = p.useState(false);
     const [skills, setSkills] = p.useState([]);
     const [busy, setBusy] = p.useState(false);
-    const [status, setStatus] = p.useState("就绪");
+    const [status, setStatus] = p.useState("Sẵn sàng");
     const [level, setLevel] = p.useState("idle");
     const [logText, setLogText] = p.useState("");
     const [panelStateByTarget, setPanelStateByTarget] = p.useState({});
@@ -1041,7 +1041,7 @@
     const updateTargetPanel = p.useCallback((targetId, patch) => {
       if (!targetId) return;
       setPanelStateByTarget((prev) => {
-        const cur = prev[targetId] || { status: "就绪", level: "idle", logText: "" };
+        const cur = prev[targetId] || { status: "Sẵn sàng", level: "idle", logText: "" };
         const next = typeof patch === "function" ? patch(cur) : { ...cur, ...patch };
         return { ...prev, [targetId]: next };
       });
@@ -1119,19 +1119,19 @@
     const handlePickCustomMd = p.useCallback(
       async (targetId) => {
         if (typeof hs.pickMarkdown !== "function") {
-          showToast("当前版本不支持自定义文件选择", "error");
+          showToast("Phiên bản hiện tại không hỗ trợ chọn file tùy chỉnh", "error");
           return null;
         }
         const res = await hs.pickMarkdown();
         if (res.canceled) return null;
         if (!res.ok) {
-          showToast(res.error || "所选文件无法读取", "error");
-          setStatus(res.error || "文件校验失败");
+          showToast(res.error || "Không thể đọc file đã chọn", "error");
+          setStatus(res.error || "Kiểm tra file thất bại");
           setLevel("err");
           return null;
         }
         setCustomMdByTarget((prev) => ({ ...prev, [targetId]: res }));
-        showToast("已载入：" + res.name, "success");
+        showToast("Đã tải:" + res.name, "success");
         return res;
       },
       [showToast],
@@ -1150,26 +1150,26 @@
         const label = displayName || promptFile;
         activeRunTargetRef.current = targetId;
         setLogText("");
-        setStatus("正在注入 " + label + " …");
+        setStatus("Đang tiêm context " + label + " …");
         setLevel("busy");
         setBusy(true);
-        updateTargetPanel(targetId, { status: "正在注入 " + label + " …", level: "busy", logText: "" });
+        updateTargetPanel(targetId, { status: "Đang tiêm context " + label + " …", level: "busy", logText: "" });
         const res = await hs.install(targetId, promptFile);
         setInstalled(res.installed || {});
         let finalStatus;
         let finalLevel;
         if (res.ok) {
-          finalStatus = label + " 注入成功 · 重启对应工具后生效";
+          finalStatus = label + " Tiêm context thành công · Khởi động lại công cụ tương ứng để có hiệu lực";
           finalLevel = "ok";
-          showToast(label + " 注入成功", "success");
+          showToast(label + " Tiêm context thành công", "success");
         } else if (res.timedOut) {
-          finalStatus = "注入超时，已强制终止";
+          finalStatus = "Tiêm context quá thời gian chờ, đã buộc dừng";
           finalLevel = "err";
-          showToast("注入超时", "error");
+          showToast("Tiêm context quá thời gian chờ", "error");
         } else {
-          finalStatus = res.error || "注入失败（退出码 " + res.code + "）";
+          finalStatus = res.error || "Tiêm context thất bại (mã thoát " + res.code + "）";
           finalLevel = "err";
-          showToast("注入失败", "error");
+          showToast("Tiêm context thất bại", "error");
         }
         setStatus(finalStatus);
         setLevel(finalLevel);
@@ -1185,22 +1185,22 @@
       async (targetId) => {
         activeRunTargetRef.current = targetId;
         setLogText("");
-        setStatus("正在卸载 …");
+        setStatus("Đang gỡ cài đặt …");
         setLevel("busy");
         setBusy(true);
-        updateTargetPanel(targetId, { status: "正在卸载 …", level: "busy", logText: "" });
+        updateTargetPanel(targetId, { status: "Đang gỡ cài đặt …", level: "busy", logText: "" });
         const res = await hs.uninstall(targetId);
         setInstalled(res.installed || {});
         let finalStatus;
         let finalLevel;
         if (res.ok) {
-          finalStatus = "已卸载 · 原有上下文已安全恢复";
+          finalStatus = "Đã gỡ cài đặt · Context gốc đã được khôi phục an toàn";
           finalLevel = "ok";
-          showToast("卸载完成", "success");
+          showToast("Gỡ cài đặt hoàn tất", "success");
         } else {
-          finalStatus = res.error || "卸载失败（退出码 " + res.code + "）";
+          finalStatus = res.error || "Gỡ cài đặt thất bại (mã thoát " + res.code + "）";
           finalLevel = "err";
-          showToast("卸载失败", "error");
+          showToast("Gỡ cài đặt thất bại", "error");
         }
         setStatus(finalStatus);
         setLevel(finalLevel);
@@ -1213,17 +1213,17 @@
     );
 
     const handleRestartCodex = p.useCallback(async () => {
-      setStatus("正在重启 Codex …");
+      setStatus("Đang khởi động lại Codex …");
       setLevel("busy");
       const res = await hs.restartCodex();
       if (res.ok) {
-        setStatus("Codex 已重启");
+        setStatus("Codex đã khởi động lại");
         setLevel("ok");
-        showToast("Codex 已重启", "success");
+        showToast("Codex đã khởi động lại", "success");
       } else {
-        setStatus("重启失败：" + (res.error || "未知错误"));
+        setStatus("Khởi động lại thất bại:" + (res.error || "Lỗi không xác định"));
         setLevel("err");
-        showToast("重启失败", "error");
+        showToast("Khởi động lại thất bại", "error");
       }
     }, [showToast]);
 
@@ -1237,14 +1237,14 @@
       async (disabled) => {
         const res = await hs.saveSkills(disabled);
         if (res.ok) {
-          setStatus("Skills 配置已保存 — 重启 Codex 生效");
+          setStatus("Đã lưu cấu hình Skills — khởi động lại Codex để có hiệu lực");
           setLevel("ok");
-          showToast("Skills 配置已保存 · 重启 Codex 生效", "success");
+          showToast("Cấu hình Skills đã được lưu · Khởi động lại Codex để áp dụng", "success");
           reloadSkills();
         } else {
-          setStatus("保存失败：" + (res.error || "无法写入 config.toml"));
+          setStatus("Lưu thất bại:" + (res.error || "Không ghi được config.toml"));
           setLevel("err");
-          showToast("保存失败：" + (res.error || "无法写入 config.toml"), "error");
+          showToast("Lưu thất bại:" + (res.error || "Không ghi được config.toml"), "error");
         }
       },
       [reloadSkills, showToast],
@@ -1253,7 +1253,7 @@
     p.useEffect(() => {
       if (!consented || !autoInstall || autoRanRef.current) return;
       autoRanRef.current = true;
-      handleInstall("gpt63", "gpt-6-3-astra.md", "GPT-6.3 Astra（合规工程版）");
+      handleInstall("gpt63", "gpt-6-3-astra.md", "GPT-6.3 Astra (bản kỹ thuật tuân thủ)");
     }, [consented, autoInstall]);
 
     const activeTarget = p.useMemo(() => TARGETS.find((t) => t.id === activeTab), [activeTab]);
@@ -1263,9 +1263,9 @@
     const copyQQ = async () => {
       try {
         await navigator.clipboard.writeText(QQ_GROUP);
-        showToast("群号已复制：" + QQ_GROUP + "，请在 QQ 搜索加群", "success");
+        showToast("Đã sao chép số nhóm:" + QQ_GROUP + ", vui lòng tìm kiếm trên QQ để tham gia nhóm", "success");
       } catch {
-        showToast("请在 QQ 搜索群号：" + QQ_GROUP, "error");
+        showToast("Vui lòng tìm số nhóm trên QQ:" + QQ_GROUP, "error");
       }
     };
 
@@ -1279,7 +1279,7 @@
           children: [
             v.jsx("span", { className: "settings-nav-icon", children: v.jsx(IconComp, { size: 16 }) }),
             v.jsx("span", { className: "settings-nav-label", children: label }),
-            opts.installed && v.jsx("span", { className: "app-nav-dot", title: "已注入" }),
+            opts.installed && v.jsx("span", { className: "app-nav-dot", title: "Đã tiêm context" }),
             !opts.installed && opts.pill && v.jsx("span", { className: "app-nav-pill", children: opts.pill }),
           ],
         },
@@ -1325,7 +1325,7 @@
                     v.jsxs("div", {
                       className: "settings-nav-group",
                       children: [
-                        v.jsx("div", { className: "settings-nav-group-label", children: "核心注入 · NEW" }),
+                        v.jsx("div", { className: "settings-nav-group-label", children: "Tiêm context cốt lõi · NEW" }),
                         featuredTargets.map((item) =>
                           navButton(item.id, item.nav, TARGET_ICONS[item.id] || Icons.sparkles, {
                             installed: !!installed[item.id],
@@ -1337,7 +1337,7 @@
                     v.jsxs("div", {
                       className: "settings-nav-group",
                       children: [
-                        v.jsx("div", { className: "settings-nav-group-label", children: "其他目标" }),
+                        v.jsx("div", { className: "settings-nav-group-label", children: "Mục tiêu khác" }),
                         legacyTargets.map((item) =>
                           navButton(item.id, item.nav, TARGET_ICONS[item.id] || Icons.sparkles, {
                             installed: !!installed[item.id],
@@ -1348,16 +1348,16 @@
                     v.jsxs("div", {
                       className: "settings-nav-group",
                       children: [
-                        v.jsx("div", { className: "settings-nav-group-label", children: "工具与帮助" }),
-                        navButton("skills", "Skills 管理", Icons.listChecks),
-                        navButton("tutorial", "使用教程", Icons.book),
+                        v.jsx("div", { className: "settings-nav-group-label", children: "Công cụ và trợ giúp" }),
+                        navButton("skills", "Quản lý Skills", Icons.listChecks),
+                        navButton("tutorial", "Hướng dẫn sử dụng", Icons.book),
                         v.jsxs("button", {
                           type: "button",
                           className: "settings-nav-item",
                           onClick: copyQQ,
                           children: [
                             v.jsx("span", { className: "settings-nav-icon", children: v.jsx(Icons.message, { size: 16 }) }),
-                            v.jsx("span", { className: "settings-nav-label", children: "复制QQ群号" }),
+                            v.jsx("span", { className: "settings-nav-label", children: "Sao chép số nhóm QQ" }),
                           ],
                         }),
                         v.jsxs("button", {
@@ -1366,7 +1366,7 @@
                           onClick: () => hs.openQQ(RELAY_URL),
                           children: [
                             v.jsx("span", { className: "settings-nav-icon", children: v.jsx(Icons.earth, { size: 16 }) }),
-                            v.jsx("span", { className: "settings-nav-label", children: "满血中转站" }),
+                            v.jsx("span", { className: "settings-nav-label", children: "Trạm trung chuyển bản đầy đủ" }),
                           ],
                         }),
                         v.jsxs("button", {
@@ -1375,7 +1375,7 @@
                           onClick: () => hs.openQQ(HELP_URL),
                           children: [
                             v.jsx("span", { className: "settings-nav-icon", children: v.jsx(Icons.help, { size: 16 }) }),
-                            v.jsx("span", { className: "settings-nav-label", children: "不会用点这里" }),
+                            v.jsx("span", { className: "settings-nav-label", children: "Không biết dùng thì bấm vào đây" }),
                           ],
                         }),
                       ],
@@ -1397,7 +1397,7 @@
                         }),
                         v.jsx("span", {
                           className: "settings-nav-label",
-                          children: theme === "dark" ? "切换浅色外观" : "切换深色外观",
+                          children: theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối",
                         }),
                       ],
                     }),
@@ -1407,7 +1407,7 @@
                       onClick: () => setActiveTab("profile"),
                       children: [
                         v.jsx("span", { className: "settings-nav-icon", children: v.jsx(Icons.user, { size: 16 }) }),
-                        v.jsx("span", { className: "settings-nav-label", children: "个人中心" }),
+                        v.jsx("span", { className: "settings-nav-label", children: "Trung tâm cá nhân" }),
                       ],
                     }),
                   ],
@@ -1429,7 +1429,7 @@
                         installed: installed[activeTarget.id],
                         targetPath: activeTarget.pathKey ? targetPaths[activeTarget.pathKey] : "",
                         busy,
-                        status: (panelStateByTarget[activeTarget.id] && panelStateByTarget[activeTarget.id].status) || "就绪",
+                        status: (panelStateByTarget[activeTarget.id] && panelStateByTarget[activeTarget.id].status) || "Sẵn sàng",
                         level: (panelStateByTarget[activeTarget.id] && panelStateByTarget[activeTarget.id].level) || "idle",
                         logText: (panelStateByTarget[activeTarget.id] && panelStateByTarget[activeTarget.id].logText) || "",
                         customMd: customMdByTarget[activeTarget.id] || null,
@@ -1489,13 +1489,13 @@
                       type: "button",
                       className: "btn btn-primary",
                       onClick: () => setConsented(true),
-                      children: "我同意并继续",
+                      children: "Tôi đồng ý và tiếp tục",
                     }),
                     v.jsx("button", {
                       type: "button",
                       className: "btn btn-ghost",
                       onClick: () => hs.quit(),
-                      children: "拒绝并退出",
+                      children: "Từ chối và thoát",
                     }),
                   ],
                 }),
