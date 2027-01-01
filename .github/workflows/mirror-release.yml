@@ -134,7 +134,7 @@ jobs:
           Kéo từ release gốc [zzz178493/chao-toolbox ${UP_TAG}](https://github.com/zzz178493/chao-toolbox/releases/tag/${UP_TAG}), đổi tên file và thư mục gốc sang tiếng Anh.
 
           - File: \`${OUT_NAME}\` (đổi từ \`${UP_ASSET}\`)
-          - Giải nén rồi chạy \`chao.exe\` trong thư mục \`portable\` bên trong \`chao-toolbox-${UP_TAG}\`.
+          - Giải nén rồi chạy \`chao.exe\` trong thư mục \`portable\` sau khi giải nén.
           - Kích thước: \`${OUT_SIZE}\` byte
           - SHA-256: \`${OUT_SHA256}\`
           - SHA-256 file gốc (đã kiểm trước khi đóng gói lại): \`${UP_SHA}\`
